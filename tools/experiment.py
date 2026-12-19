@@ -113,20 +113,21 @@ REPORT_TEMPLATE = r'''<!doctype html>
 <title>CrashProbe | Experiment Report</title>
 <style>
 :root{color-scheme:dark;--bg:#10151e;--panel:#19212e;--line:#303c4e;--muted:#a4b3c9;--good:#65dfb0;--bad:#ff9c80}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#ecf2fc;font:15px/1.6 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#ecf2fc;font:18px/1.7 system-ui,sans-serif}
 main{max-width:1220px;margin:auto;padding:42px 28px 70px}header{display:flex;justify-content:space-between;align-items:center;gap:24px;border-bottom:1px solid var(--line);padding-bottom:28px}
-.brand{font-size:28px;font-weight:750;letter-spacing:-1px}.brand span{color:var(--good)}.muted,small{color:var(--muted)}
-h1{font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-1.4px;margin:35px 0 14px}h2{font-size:18px;margin:0 0 16px}p{max-width:850px}.kicker{color:var(--good);letter-spacing:2px;text-transform:uppercase;font-size:11px;font-weight:750}
-.note{padding:16px 20px;border-left:3px solid #7f9eea;background:#192334;border-radius:4px;margin:22px 0}.layout{display:grid;grid-template-columns:260px 1fr;gap:24px;margin-top:30px}
+.brand{font-size:30px;font-weight:750;letter-spacing:-1px}.brand span{color:var(--good)}.muted,small{color:var(--muted)}small{font-size:15px}
+h1{font-size:clamp(32px,4vw,44px);line-height:1.2;letter-spacing:-1px;margin:35px 0 18px}h2{font-size:24px;margin:0 0 20px}p{max-width:850px}.kicker{color:var(--good);letter-spacing:1px;text-transform:uppercase;font-size:14px;font-weight:750}
+.note{padding:20px 24px;border-left:3px solid #7f9eea;background:#192334;border-radius:6px;margin:26px 0}.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;margin-top:30px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;min-width:0}
-button{font:inherit;color:inherit;cursor:pointer}#cases{display:flex;flex-direction:column;gap:10px}#cases button{text-align:left;background:#111925;border:1px solid var(--line);border-radius:8px;padding:14px}#cases button.active{border-color:var(--good);background:#1b302d}#cases button span{display:block;font-size:12px;color:var(--muted)}
-.badge{padding:4px 9px;border-radius:5px;font-size:11px;font-weight:750;letter-spacing:1px;background:#223d32;color:var(--good)}.badge.fail{background:#442c2b;color:var(--bad)}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}.card{border:1px solid var(--line);padding:14px;border-radius:8px}.card b{font-size:28px;display:block}.card small{font-size:11px}
-.good{color:var(--good)}.bad{color:var(--bad)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 9px}th{color:var(--muted);font-weight:500}code{font-size:12px;color:#b5ccfa;word-break:break-word}
-.timeline{margin-top:20px;max-height:440px;overflow:auto}.event{display:grid;grid-template-columns:76px 70px 1fr;gap:10px;border-bottom:1px solid #273244;padding:8px 0;font-size:12px}.event .time{font-variant-numeric:tabular-nums;color:var(--muted)}.summary{font-size:17px;line-height:1.65}footer{margin-top:32px;color:var(--muted);font-size:12px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}#cases{display:grid;grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}header{align-items:start;flex-direction:column}.panel{padding:18px}}
+button{font:inherit;color:inherit;cursor:pointer;min-height:52px}button:focus-visible{outline:3px solid var(--good);outline-offset:3px}#cases{display:flex;flex-direction:column;gap:12px}#cases button{text-align:left;background:#111925;border:1px solid var(--line);border-radius:8px;padding:16px;overflow-wrap:anywhere}#cases button.active{border-color:var(--good);background:#1b302d}#cases button span{display:block;font-size:15px;color:var(--muted);margin-top:5px}
+.badge{display:inline-block;padding:6px 11px;border-radius:5px;font-size:14px;font-weight:750;letter-spacing:.5px;background:#223d32;color:var(--good)}.badge.fail{background:#442c2b;color:var(--bad)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}.card{border:1px solid var(--line);padding:18px;border-radius:8px}.card b{font-size:34px;display:block;margin-top:5px}.card small{font-size:15px}
+.good{color:var(--good)}.bad{color:var(--bad)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:15px 10px}th{color:var(--muted);font-weight:500}code{font-size:15px;color:#b5ccfa;word-break:break-word}
+.timeline{margin-top:20px;max-height:500px;overflow:auto}.event{display:grid;grid-template-columns:88px 90px minmax(0,1fr);gap:12px;border-bottom:1px solid #273244;padding:13px 0;font-size:15px}.event .time{font-variant-numeric:tabular-nums;color:var(--muted)}.summary{font-size:20px;line-height:1.7}footer{margin-top:36px;color:var(--muted);font-size:14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}#cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}header{align-items:start;flex-direction:column}.panel{padding:22px}}
+@media(max-width:600px){main{padding:28px 18px 48px}.panel{padding:18px}#cases{grid-template-columns:1fr}.event{grid-template-columns:88px minmax(0,1fr)}.event span:last-child{grid-column:1/-1}.note{padding:18px}.card{padding:14px}}
 </style></head><body><main>
-<header><div class="brand">Crash<span>Probe</span></div><div class="muted">Md Tanjil Rahman<br><small>CSE 323 · Operating Systems</small></div></header>
+<header><div class="brand">Crash<span>Probe</span></div><div class="muted">Md Tanjil Rahman</div></header>
 <div class="kicker" style="margin-top:30px">Native processes. Controlled failures. Recorded evidence.</div>
 <h1>What happens when a worker disappears?</h1>
 <p class="muted">A local experiment in resource ownership and crash recovery. Each worker writes and verifies a generated 32 KiB file. The supervisor injects failures and checks whether processing slots return to the pool.</p>

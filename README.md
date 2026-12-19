@@ -43,10 +43,10 @@ If exported figures are unavailable, install Matplotlib through your Linux packa
 
 ## Interactive control panel
 
-- **Run experiment:** choose jobs, processing slots, victim count, checkpoint, policy, monitor, polling interval, and deadline.
-- **Compare both policies:** execute the same configuration with naive and recovery policies. The table distinguishes expected baseline failures from unexpected outcomes.
-- **Execution evidence:** inspect worker events and a permit pool reconstructed from those events. The browser refreshes about every 250 ms; short native executions can finish between refreshes. All recorded events remain inspectable.
-- **Analysis:** run a fixed 21-condition matrix with 1–20 repetitions per condition (10 by default). The individual configuration form does not change that matrix.
+- **Run an experiment:** start with a no-crash, one-crash, or two-crash example. Adjust jobs, slots, and crash count; checkpoint, monitoring, recovery policy, and deadline are under Advanced settings.
+- **Compare recovery on / off:** execute the same configuration with both policies and inspect readable comparison cards and a plain-language outcome explanation.
+- **Your results:** inspect the slot pool, correctness checks, and optional detailed event log. The browser refreshes about every 250 ms; short native executions can finish between refreshes. All recorded events remain inspectable. Progress and Stop controls are shared across all tabs.
+- **Results & charts:** run a fixed 21-condition matrix with 1–20 repetitions per condition (10 by default). The individual configuration form does not change that matrix.
 - **Downloads:** per-run CSV, summary CSV, JSON, offline reports, PNG/SVG figures when Matplotlib is available, and a complete evidence ZIP. The ZIP omits generated worker payload files.
 - **History:** completed results remain available after a server restart. Interrupted tasks are labelled interrupted rather than resumed or treated as completed.
 - **Stop experiment:** terminates only the native process group created for that experiment. Cancellation is labelled separately from a fault-injection result.

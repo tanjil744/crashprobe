@@ -170,7 +170,7 @@ def export_figures(folder: Path, analysis: dict) -> list[str]:
              ("Exit monitoring", "mean_recovery_ms", "Recovery delay (ms)", "monitoring"),
              ("Exit monitoring", "supervisor_cpu_ms", "Supervisor CPU time (ms)", "monitor-cpu")]
     files = []
-    with plt.rc_context({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+    with plt.rc_context({"font.size": 12, "axes.spines.top": False, "axes.spines.right": False,
                          "svg.fonttype": "none", "axes.titleweight": "bold"}):
         for group, metric, label, stem in plots:
             rows = [row for row in analysis["conditions"] if row["group"] == group]
@@ -189,7 +189,7 @@ def export_figures(folder: Path, analysis: dict) -> list[str]:
             ax.set_ylim(bottom=0)
             ax.grid(axis="y", alpha=0.18)
             ax.set_axisbelow(True)
-            fig.supxlabel(f"Md Tanjil Rahman · {rows[0]['n']} repetition(s) per condition", fontsize=8)
+            fig.supxlabel(f"Md Tanjil Rahman · {rows[0]['n']} repetition(s) per condition", fontsize=11)
             for extension in ("svg", "png"):
                 name = f"figures/{stem}.{extension}"
                 fig.savefig(folder / name, dpi=160)
@@ -232,11 +232,11 @@ def write_analysis(folder: Path, cases: list[dict], *, figures: bool = True) -> 
                      f'<figcaption><a href="{name}">Download SVG</a></figcaption></figure>'
                      for name in analysis["figures"] if name.endswith(".svg"))
     page = f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CrashProbe · Experiment analysis</title><style>body{{font:16px/1.6 system-ui;color:#163047;margin:40px auto;padding:0 24px;max-width:1200px}}h1{{letter-spacing:-1px}}table{{border-collapse:collapse;width:100%;font-size:13px}}td,th{{text-align:left;padding:10px;border-bottom:1px solid #d6e1e9}}.scroll{{overflow:auto}}img{{max-width:100%}}figure{{margin:24px 0}}a{{color:#087b70}}.note{{padding:18px;background:#edf5f4;border-left:4px solid #158077}}</style>
-<p>Md Tanjil Rahman · CSE 323</p><h1>CrashProbe experiment analysis</h1>
+<title>CrashProbe · Experiment analysis</title><style>*{{box-sizing:border-box}}body{{font:18px/1.7 system-ui;color:#163047;margin:40px auto;padding:0 28px;max-width:1200px}}h1{{font-size:clamp(32px,4.5vw,44px);line-height:1.2;letter-spacing:-1px}}h2{{font-size:26px}}p{{max-width:88ch;overflow-wrap:anywhere}}table{{border-collapse:collapse;width:100%;min-width:850px;font-size:16px}}td,th{{text-align:left;padding:15px 12px;border-bottom:1px solid #d6e1e9}}th{{font-weight:600}}.scroll{{overflow:auto}}img{{max-width:100%;height:auto}}figure{{margin:32px 0}}figcaption{{font-size:15px}}a{{display:inline-flex;align-items:center;min-height:48px;padding:8px 12px;color:#087b70;border:1px solid #bbd8d3;border-radius:7px;text-decoration:none}}a:hover{{background:#edf5f4}}a:focus-visible{{outline:3px solid #158077;outline-offset:3px}}.downloads{{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}}.note{{padding:22px;background:#edf5f4;border-left:4px solid #158077;border-radius:5px}}@media(max-width:600px){{body{{margin:24px auto;padding:0 18px}}.note{{padding:18px}}}}</style>
+<p>Md Tanjil Rahman</p><h1>CrashProbe experiment analysis</h1>
 <p>{analysis['runs']} runs · {analysis['expected_outcomes']} expected outcomes · {analysis['unexpected_outcomes']} unexpected outcomes.</p>
 <div class="note">Intentional naive-policy failures are expected findings. Timeouts and unexpected worker errors are not accepted as proof of resource exhaustion. Bars show medians; whiskers show the observed minimum and maximum, not confidence intervals.</div>
-<p><a href="results.csv">Per-run CSV</a> · <a href="summary.csv">Summary CSV</a> · <a href="analysis.json">Analysis JSON</a> · <a href="report.html">Execution traces</a></p>
+<nav class="downloads" aria-label="Download results"><a href="results.csv">Per-run CSV</a><a href="summary.csv">Summary CSV</a><a href="analysis.json">Analysis JSON</a><a href="report.html">Execution traces</a></nav>
 <div class="scroll"><table><thead><tr><th>Experiment</th><th>Condition</th><th>Runs</th><th>Expected</th><th>Wall median (ms)</th><th>Recovery median (ms)</th><th>Supervisor CPU median (ms)</th></tr></thead><tbody>{rows}</tbody></table></div>
 {images}<h2>Method and scope</h2><p>{html.escape(analysis['environment']['method'])}</p><p>{html.escape(analysis['environment']['limits'])}</p>
 <p>Source revision: {html.escape(analysis['environment']['revision'] or 'unavailable')}; modified working tree: {analysis['environment']['working_tree_modified']}.</p>

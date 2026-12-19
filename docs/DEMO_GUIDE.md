@@ -14,7 +14,7 @@ Choose 6 jobs, 2 slots, and no injected failure. Run the experiment. All six job
 
 ## Demonstration 2: a fault that consumes the entire pool
 
-Choose 6 jobs, 2 slots, 2 victims, and the after-acquisition checkpoint. Click **Compare both policies**.
+Choose the **Two crashes** example, which uses 6 jobs, 2 slots, 2 victims, and the after-acquisition checkpoint. Click **Compare recovery on / off**.
 
 The naive policy loses both permits, and four pending jobs are cancelled after the broker detects that no owner can return a permit. The recovery policy confirms the two worker deaths, reclaims their permits, and completes the other four jobs. Show the comparison table and use the run selector to inspect each trace.
 
@@ -26,7 +26,7 @@ Keep 6 jobs and 2 slots, but request only 1 victim. Compare the policies. The na
 
 ## Demonstration 4: repeated measurements
 
-Open **Analysis**. Use 1 repetition for a short live demonstration or 10 for the full 210-run evaluation. Explain that this suite uses a fixed matrix rather than the individual form settings.
+Open **Results & charts**. Use 1 repetition for a short live demonstration or 10 for the full 210-run evaluation. Explain that this suite uses a fixed matrix rather than the individual form settings.
 
 Inspect the five experiment families, the expected-outcome counts, medians and observed ranges, and monitoring recovery-delay/CPU charts. Report the measured results, including tradeoffs. Do not promise that more slots always improve performance or that event-driven monitoring always uses less CPU.
 

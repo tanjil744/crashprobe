@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Md Tanjil Rahman">
-  <title>CrashProbe · Systems Lab</title>
+  <title>CrashProbe · Crash & Recovery</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
@@ -12,68 +12,69 @@
 <body>
   <aside class="rail">
     <a class="brand" href="/"><span class="brand-icon">cp<span>•</span></span>CrashProbe</a>
-    <div class="rail-label">SYSTEMS LAB</div>
     <nav aria-label="Workspace">
-      <button class="nav-button selected" data-tab="experiment"><span>01</span> Experiment</button>
-      <button class="nav-button" data-tab="analysis"><span>02</span> Analysis</button>
-      <button class="nav-button" data-tab="history"><span>03</span> Run history</button>
+      <button class="nav-button selected" data-tab="experiment" aria-current="page">Run an experiment</button>
+      <button class="nav-button" data-tab="analysis">Results &amp; charts</button>
+      <button class="nav-button" data-tab="history">History</button>
     </nav>
-    <div class="rail-footer"><span id="connection" class="connection">Connecting to engine…</span><p>Md Tanjil Rahman<br><span>CSE 323 · North South University</span></p></div>
+    <div class="rail-footer"><span id="connection" class="connection">Connecting…</span></div>
   </aside>
   <main>
-    <header><span class="breadcrumb">Workspace <span>/</span> Resource recovery</span><span class="local-label">LOCAL EXECUTION</span></header>
     <div id="alert" class="alert" role="alert" hidden></div>
+    <section id="task-status" class="task-status" aria-label="Current experiment" hidden>
+      <div class="task-status-heading"><span id="run-description" role="status">Ready to run.</span><span id="run-status" class="pill neutral">Ready</span><button id="view-results" class="jump-button" type="button">View results ↓</button><button id="cancel" class="stop-button" hidden>Stop experiment</button></div>
+      <progress id="progress" value="0" max="1" aria-label="Completed experiments"></progress>
+    </section>
     <section id="experiment" class="view">
-      <div class="intro"><p class="eyebrow">CONCURRENCY, UNDER PRESSURE</p><h1>Break a worker.<br>Watch the system recover.</h1><p class="lead">Run native processes, inject a controlled failure, and follow the evidence as processing slots return—or disappear.</p></div>
+      <div class="intro"><p class="eyebrow">CRASH &amp; RECOVERY</p><h1>Test a crash. See the recovery.</h1><p class="lead">Stop a few workers and see whether the remaining jobs can finish. Start with an example, then compare recovery on and off.</p></div>
       <div class="workspace">
         <section class="panel controls" aria-labelledby="configure-title">
-          <div class="panel-heading"><div><span class="step">01 / CONFIGURE</span><h2 id="configure-title">Set the conditions</h2></div><span class="tiny-tag">C ENGINE</span></div>
+          <div class="panel-heading"><div><span class="step">1. SET UP</span><h2 id="configure-title">Choose your experiment</h2></div></div>
           <form id="configuration">
-            <div class="field-grid">
-              <label>Jobs<input id="jobs" name="jobs" type="number" value="12" min="1" max="64" required><small>Worker processes to launch</small></label>
-              <label>Processing slots<input id="slots" name="slots" type="number" value="3" min="1" max="64" required><small>Maximum concurrent owners</small></label>
+            <fieldset class="presets"><legend>Start with an example</legend><div class="preset-buttons"><button type="button" data-preset="healthy" aria-pressed="false">No crashes</button><button type="button" data-preset="one" aria-pressed="false">One crash</button><button type="button" data-preset="two" aria-pressed="true" class="selected">Two crashes</button></div></fieldset>
+            <p id="scenario-help" class="hint">Two workers stop while holding the only two slots. Can the other jobs continue?</p>
+            <div class="basic-fields">
+              <label>Number of jobs<input id="jobs" name="jobs" type="number" value="6" min="1" max="64" required></label>
+              <label>Available slots<input id="slots" name="slots" type="number" value="2" min="1" max="64" required></label>
+              <label>Workers to crash<input id="victims" name="victims" type="number" value="2" min="0" max="64" required></label>
             </div>
-            <label>Workers to terminate<input id="victims" name="victims" type="number" value="2" min="0" max="64" required></label>
-            <label>Crash checkpoint<select id="fault" name="fault"><option value="after-acquire">After acquiring a slot</option><option value="before-release">Before releasing a slot</option><option value="none">No injected failure</option></select></label>
-            <label>Resource policy<select id="policy" name="policy"><option value="recover">Recover · reclaim abandoned slots</option><option value="naive">Naive · omit crash cleanup</option></select></label>
-            <div class="field-grid">
-              <label>Exit monitor<select id="monitor" name="monitor"><option value="event">Event-driven</option><option value="poll">Polling</option></select></label>
-              <label>Poll interval (ms)<input id="poll_ms" name="poll_ms" type="number" value="50" min="10" max="1000" required></label>
-            </div>
-            <details><summary>Experiment deadline</summary><label>Safety deadline (ms)<input id="timeout" name="timeout" type="number" value="10000" min="500" max="15000" required></label><p class="hint">A deadline stops an unfinished run. It does not prove resource exhaustion.</p></details>
-            <button type="submit" class="primary action" id="run">Run experiment <span>↗</span></button>
-            <button type="button" class="secondary action" id="compare">Compare both policies <span>⇄</span></button>
+            <p class="hint"><b>A job</b> is a small file-processing task. <b>A slot</b> lets one worker run at a time.</p>
+            <div class="run-actions"><button type="button" class="primary action" id="compare">Compare recovery on / off <span>→</span></button><button type="submit" class="secondary action" id="run">Run one experiment</button></div>
+            <details id="advanced-settings" class="advanced-settings"><summary>Advanced settings</summary>
+              <label>When should workers crash?<select id="fault" name="fault"><option value="after-acquire">After taking a slot</option><option value="before-release">Before returning a slot</option><option value="none">No crashes</option></select></label>
+              <label>Recovery for a single experiment<select id="policy" name="policy"><option value="recover">On — return slots after a crash</option><option value="naive">Off — leave slots unrecovered</option></select></label>
+              <label>How should the supervisor detect an exit?<select id="monitor" name="monitor"><option value="event">Wait for an exit notification</option><option value="poll">Check periodically (polling)</option></select></label>
+              <label>Polling interval (milliseconds)<input id="poll_ms" name="poll_ms" type="number" value="50" min="10" max="1000" required><small>Used only with periodic checking.</small></label>
+              <label>Time limit (milliseconds)<input id="timeout" name="timeout" type="number" value="10000" min="500" max="15000" required><small>Stop an unfinished run after this time.</small></label>
+            </details>
           </form>
-          <div class="context-note"><b>Generated locally.</b> Each worker writes and verifies a 32 KiB file. No dataset, external API, or real university data.</div>
+          <div class="context-note">Runs on your laptop with generated sample files. No dataset needed.</div>
         </section>
         <section class="panel execution" aria-labelledby="execution-title">
-          <div class="panel-heading"><div><span class="step">02 / OBSERVE</span><h2 id="execution-title">Execution evidence</h2></div><span id="run-status" class="pill neutral">READY</span></div>
-          <div class="run-line"><span id="run-description">Choose a configuration to start your first experiment.</span><button id="cancel" class="text-button" hidden>Stop experiment</button></div>
-          <progress id="progress" value="0" max="1" aria-label="Completed experiments"></progress>
-          <div class="metrics"><div><span>Completed jobs</span><strong id="completed">—</strong></div><div><span>Injected failures</span><strong id="injected">—</strong></div><div><span>Reclaimed slots</span><strong id="reclaimed">—</strong></div><div><span>Lost slots</span><strong id="leaked">—</strong></div></div>
-          <div class="pool-heading"><h3>Processing-permit pool</h3><span id="pool-count">No active run</span></div>
-          <div id="pool" class="pool"><div class="empty-pool">Ownership will appear here when the native engine runs.</div></div>
-          <div class="legend"><span><i class="available"></i> Available</span><span><i class="owned"></i> Owned</span><span><i class="lost"></i> Lost</span></div>
-          <div id="case-picker" class="case-picker" hidden></div>
-          <div class="trace-heading"><h3>Event timeline</h3><span id="event-count">Waiting for recorded events</span></div>
-          <p class="hint">Live updates come from the engine trace. Fast runs may finish between refreshes; their complete evidence remains available.</p>
-          <div id="timeline" class="timeline" aria-live="polite"><div class="empty-state"><span class="empty-symbol">⌁</span><b>Every failure has a sequence.</b><p>Run an experiment to see which worker acquired a slot, where it terminated, and what the supervisor did next.</p></div></div>
+          <div class="panel-heading"><div><span class="step">2. SEE WHAT HAPPENED</span><h2 id="execution-title">Your results</h2></div></div>
+          <p id="outcome-summary" class="outcome-summary" role="status">Your results will appear here. Try comparing recovery on and off to see the difference.</p>
+          <div class="metrics"><div><span>Jobs finished</span><strong id="completed">—</strong></div><div><span>Workers crashed</span><strong id="injected">—</strong></div><div><span>Slots recovered</span><strong id="reclaimed">—</strong></div><div><span>Slots lost</span><strong id="leaked">—</strong></div></div>
+          <div class="pool-heading"><h3>Available processing slots</h3><span id="pool-count">No active run</span></div>
+          <div id="pool" class="pool"><div class="empty-pool">Run an experiment to see how slots are used.</div></div>
+          <div class="legend"><span><i class="available"></i> Available</span><span><i class="owned"></i> In use</span><span><i class="lost"></i> Lost</span></div>
           <div id="checks" class="check-list" hidden></div>
+          <div id="case-picker" class="case-picker" hidden></div>
+          <details class="event-details"><summary>Show the detailed event log</summary><div class="trace-heading"><h3>Recorded events</h3><span id="event-count">No events yet</span></div><p class="hint">These events come from the real engine. Fast runs may finish between screen updates.</p><div id="timeline" class="timeline"><div class="empty-state"><b>No events recorded yet.</b><p>Start an experiment to see what each worker does.</p></div></div></details>
         </section>
       </div>
-      <section id="comparison" class="panel comparison" hidden><div class="panel-heading"><div><span class="step">SAME WORKLOAD / TWO POLICIES</span><h2>What changed when recovery was enabled?</h2></div></div><div id="comparison-content" class="table-scroll"></div></section>
+      <section id="comparison" class="panel comparison" hidden><div class="panel-heading"><div><span class="step">SIDE-BY-SIDE RESULTS</span><h2>Did recovery make a difference?</h2></div></div><div id="comparison-content" class="comparison-grid"></div></section>
     </section>
     <section id="analysis" class="view" hidden>
-      <div class="intro"><p class="eyebrow">MEASURE, THEN EXPLAIN</p><h1>Evidence beyond<br>a single successful run.</h1><p class="lead">A controlled suite varies demand, concurrency, failure count, crash timing, and exit monitoring. Repetitions expose variation.</p></div>
-      <section class="panel suite-panel"><div><span class="step">21 CONTROLLED CONDITIONS</span><h2>Run the experiment suite</h2><p class="hint">The suite uses its fixed matrix below. The individual experiment form does not change these conditions.</p><div id="suite-groups" class="tags"></div></div><div class="suite-actions"><label>Repetitions per condition<input id="repeats" type="number" min="1" max="20" value="10"></label><button id="suite" class="primary action">Run suite <span id="suite-count">210 runs</span></button></div></section>
-      <div class="analysis-overview"><div><span>Measured runs</span><strong id="analysis-runs">0</strong></div><div><span>Expected outcomes</span><strong id="analysis-expected">0</strong></div><div><span>Unexpected outcomes</span><strong id="analysis-unexpected">0</strong></div><div><span>Intentional baseline failures</span><strong id="analysis-baseline">0</strong></div></div>
-      <div class="method-note">Intentional naive-policy failures are expected findings. Charts show medians with the observed minimum and maximum, not confidence intervals. Supervisor CPU time excludes worker CPU time.</div>
+      <div class="intro"><p class="eyebrow">RESULTS &amp; CHARTS</p><h1>Compare more than one run.</h1><p class="lead">Test different workloads and crash conditions automatically, then explore the measurements.</p></div>
+      <section class="panel suite-panel"><div><span class="step">AUTOMATED EXPERIMENTS</span><h2>Test 21 different conditions</h2><p class="hint">Choose how often to repeat each condition. This uses a fixed experiment plan, separate from the single-run settings.</p><div id="suite-groups" class="tags"></div></div><div class="suite-actions"><label>Repeat each condition<input id="repeats" type="number" min="1" max="20" value="10"></label><button id="suite" class="primary action">Start full comparison <span id="suite-count">210 runs</span></button></div></section>
+      <div class="analysis-overview"><div><span>Completed runs</span><strong id="analysis-runs">0</strong></div><div><span>Worked as expected</span><strong id="analysis-expected">0</strong></div><div><span>Need investigation</span><strong id="analysis-unexpected">0</strong></div><div><span>Expected failures with recovery off</span><strong id="analysis-baseline">0</strong></div></div>
+      <details class="method-note"><summary>How to read these results</summary><p>A failure with recovery off can be an expected result. It shows the problem we deliberately introduced. Charts show the median and the smallest/largest measured values. CPU time covers the supervisor, not its workers.</p></details>
       <div id="charts" class="charts"><section class="panel empty-state"><b>Your measurements will appear here.</b><p>Run the suite to generate comparison charts, per-run data, and an offline evidence bundle.</p></section></div>
-      <section class="panel"><div class="panel-heading"><div><span class="step">AUDIT THE NUMBERS</span><h2>Condition summaries</h2></div></div><div id="summary-table" class="table-scroll"></div></section>
-      <section class="panel exports"><h2>Take the evidence with you</h2><p class="hint">CSV and JSON contain the actual measurements. The ZIP includes offline reports, trace files, and exported figures.</p><div id="downloads" class="download-links"></div><p id="figures-notice" class="hint"></p></section>
+      <details class="panel measurement-details"><summary>View the full measurement table</summary><div id="summary-table" class="table-scroll"></div></details>
+      <section class="panel exports"><h2>Download your results</h2><p class="hint">Get all reports and charts in one ZIP, or download individual data files below.</p><div id="downloads" class="download-links"></div><p id="figures-notice" class="hint"></p></section>
     </section>
-    <section id="history" class="view" hidden><div class="intro"><p class="eyebrow">REPRODUCIBLE BY DESIGN</p><h1>Your experiment history.</h1><p class="lead">Open a previous task to inspect its outcomes, configuration, and recorded events.</p></div><section class="panel"><div id="history-list"></div></section></section>
-    <footer><span>CrashProbe · Md Tanjil Rahman</span><span>Worker-failure experiments · Supervisor remains alive</span></footer>
+    <section id="history" class="view" hidden><div class="intro"><p class="eyebrow">SAVED EXPERIMENTS</p><h1>Pick up where you left off.</h1><p class="lead">Open a previous experiment to see its results and download the recorded evidence.</p></div><section class="panel"><div id="history-list"></div></section></section>
+    <footer><span>CrashProbe · Md Tanjil Rahman</span><span>Runs locally on your laptop</span></footer>
   </main>
 </body>
 </html>
