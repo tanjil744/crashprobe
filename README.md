@@ -163,6 +163,10 @@ docs/PROJECT_PLAN.md  Milestones and experiment questions
 .github/workflows/    Linux continuous integration
 ```
 
+## Submission report
+
+The [submission folder](docs/submission/README.md) contains a technical report in PDF, Word, and Markdown, five STAR challenge descriptions, the architecture diagram, GitHub links, and the recorded evaluation data used in the report.
+
 ## Background reading
 
 - [POSIX semaphores](https://man7.org/linux/man-pages/man7/sem_overview.7.html)

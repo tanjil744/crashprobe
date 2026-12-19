@@ -1,0 +1,211 @@
+group,condition,repeat,policy,monitor,fault,jobs,slots,requested_victims,faults_injected,poll_ms,passed,expected_failure,matches_expectation,resource_stalled,timed_out,wall_ms,supervisor_cpu_ms,mean_recovery_ms,reaper_checks,leaked,reclaimed,completed,jobs_per_second
+Demand,6 jobs,1,recover,event,none,6,2,0,0,50,True,False,True,False,False,126.956,20.548,0.0,6,0,0,6,47.2604681937049
+Demand,24 jobs,1,recover,event,none,24,2,0,0,50,True,False,True,False,False,507.511,70.147,0.0,24,0,0,24,47.28961539749877
+Demand,48 jobs,1,recover,event,none,48,2,0,0,50,True,False,True,False,False,2520.176,144.752,0.0,48,0,0,48,19.046288830621354
+Concurrency,1 slots,1,recover,event,none,24,1,0,0,50,True,False,True,False,False,558.367,44.355,0.0,24,0,0,24,42.98248284730294
+Concurrency,2 slots,1,recover,event,none,24,2,0,0,50,True,False,True,False,False,636.564,48.928,0.0,24,0,0,24,37.70241483967048
+Concurrency,4 slots,1,recover,event,none,24,4,0,0,50,True,False,True,False,False,405.566,57.228,0.0,24,0,0,24,59.17655819274792
+Concurrency,8 slots,1,recover,event,none,24,8,0,0,50,True,False,True,False,False,503.998,61.786,0.0,24,0,0,24,47.61923658427216
+Failure count,naive / 0 victims,1,naive,event,after-acquire,12,2,0,0,50,True,False,True,False,False,189.805,23.354,0.0,12,0,0,12,63.22278127551961
+Failure count,recover / 0 victims,1,recover,event,after-acquire,12,2,0,0,50,True,False,True,False,False,192.648,18.257,0.0,12,0,0,12,62.28977201943441
+Failure count,naive / 1 victims,1,naive,event,after-acquire,12,2,1,1,50,False,True,True,False,False,208.717,20.802,0.0,12,1,0,11,52.70294226153116
+Failure count,recover / 1 victims,1,recover,event,after-acquire,12,2,1,1,50,True,False,True,False,False,274.572,26.145,2.111,12,0,1,11,40.062351587197526
+Failure count,naive / 2 victims,1,naive,event,after-acquire,12,2,2,2,50,False,True,True,True,False,52.779,28.166,0.0,12,2,0,0,0.0
+Failure count,recover / 2 victims,1,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,215.836,40.478,3.713,12,0,2,10,46.331473896847605
+Failure count,naive / 3 victims,1,naive,event,after-acquire,12,2,3,2,50,False,True,True,True,False,38.008,12.153,0.0,12,2,0,0,0.0
+Failure count,recover / 3 victims,1,recover,event,after-acquire,12,2,3,3,50,True,False,True,False,False,154.937,26.379,3.43,12,0,3,9,58.08812614159303
+Crash checkpoint,after-acquire,1,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,165.51,19.665,10.374,12,0,2,10,60.41931001147967
+Crash checkpoint,before-release,1,recover,event,before-release,12,2,2,2,50,True,False,True,False,False,770.593,32.711,2.571,12,0,2,10,12.97701899705811
+Exit monitoring,event-driven,1,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,190.872,25.548,4.858,12,0,2,10,52.3911312293055
+Exit monitoring,poll / 10 ms,1,recover,poll,after-acquire,12,2,2,2,10,True,False,True,False,False,884.283,30.472,11.643,267,0,2,10,11.308596908455778
+Exit monitoring,poll / 50 ms,1,recover,poll,after-acquire,12,2,2,2,50,True,False,True,False,False,410.775,55.191,58.402,54,0,2,10,24.344227375083683
+Exit monitoring,poll / 100 ms,1,recover,poll,after-acquire,12,2,2,2,100,True,False,True,False,False,658.327,31.62,98.373,54,0,2,10,15.19001954955516
+Exit monitoring,poll / 100 ms,2,recover,poll,after-acquire,12,2,2,2,100,True,False,True,False,False,648.847,23.306,99.53,54,0,2,10,15.411953819621575
+Exit monitoring,poll / 50 ms,2,recover,poll,after-acquire,12,2,2,2,50,True,False,True,False,False,341.709,20.364,49.273,54,0,2,10,29.264666719343065
+Exit monitoring,poll / 10 ms,2,recover,poll,after-acquire,12,2,2,2,10,True,False,True,False,False,142.306,13.418,9.467,84,0,2,10,70.27110592666507
+Exit monitoring,event-driven,2,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,104.042,12.758,1.96,12,0,2,10,96.11503046846465
+Crash checkpoint,before-release,2,recover,event,before-release,12,2,2,2,50,True,False,True,False,False,122.828,13.297,1.498,12,0,2,10,81.41466115218029
+Crash checkpoint,after-acquire,2,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,115.163,13.52,2.382,12,0,2,10,86.83344476958746
+Failure count,recover / 3 victims,2,recover,event,after-acquire,12,2,3,3,50,True,False,True,False,False,139.173,15.56,2.197,12,0,3,9,64.66771572072169
+Failure count,naive / 3 victims,2,naive,event,after-acquire,12,2,3,2,50,False,True,True,True,False,21.929,8.211,0.0,12,2,0,0,0.0
+Failure count,recover / 2 victims,2,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,132.513,16.197,2.588,12,0,2,10,75.46429406926113
+Failure count,naive / 2 victims,2,naive,event,after-acquire,12,2,2,2,50,False,True,True,True,False,30.354,11.012,0.0,12,2,0,0,0.0
+Failure count,recover / 1 victims,2,recover,event,after-acquire,12,2,1,1,50,True,False,True,False,False,145.611,16.809,1.534,12,0,1,11,75.54374326115473
+Failure count,naive / 1 victims,2,naive,event,after-acquire,12,2,1,1,50,False,True,True,False,False,203.71,15.757,0.0,12,1,0,11,53.9983309606794
+Failure count,recover / 0 victims,2,recover,event,after-acquire,12,2,0,0,50,True,False,True,False,False,119.46,13.435,0.0,12,0,0,12,100.45203415369161
+Failure count,naive / 0 victims,2,naive,event,after-acquire,12,2,0,0,50,True,False,True,False,False,123.631,14.514,0.0,12,0,0,12,97.06303435222557
+Concurrency,8 slots,2,recover,event,none,24,8,0,0,50,True,False,True,False,False,231.299,27.741,0.0,24,0,0,24,103.76179750020536
+Concurrency,4 slots,2,recover,event,none,24,4,0,0,50,True,False,True,False,False,261.297,32.064,0.0,24,0,0,24,91.84950458673462
+Concurrency,2 slots,2,recover,event,none,24,2,0,0,50,True,False,True,False,False,301.47,27.507,0.0,24,0,0,24,79.60991143397352
+Concurrency,1 slots,2,recover,event,none,24,1,0,0,50,True,False,True,False,False,427.612,26.227,0.0,24,0,0,24,56.125646614220365
+Demand,48 jobs,2,recover,event,none,48,2,0,0,50,True,False,True,False,False,540.347,57.91,0.0,48,0,0,48,88.83180622822002
+Demand,24 jobs,2,recover,event,none,24,2,0,0,50,True,False,True,False,False,286.919,29.458,0.0,24,0,0,24,83.64730115468129
+Demand,6 jobs,2,recover,event,none,6,2,0,0,50,True,False,True,False,False,68.302,8.75,0.0,6,0,0,6,87.84515826769346
+Demand,6 jobs,3,recover,event,none,6,2,0,0,50,True,False,True,False,False,66.649,7.465,0.0,6,0,0,6,90.02385632192531
+Demand,24 jobs,3,recover,event,none,24,2,0,0,50,True,False,True,False,False,255.451,28.265,0.0,24,0,0,24,93.95148188889455
+Demand,48 jobs,3,recover,event,none,48,2,0,0,50,True,False,True,False,False,593.039,59.554,0.0,48,0,0,48,80.93902761875695
+Concurrency,1 slots,3,recover,event,none,24,1,0,0,50,True,False,True,False,False,398.278,25.556,0.0,24,0,0,24,60.259416789277836
+Concurrency,2 slots,3,recover,event,none,24,2,0,0,50,True,False,True,False,False,257.017,25.477,0.0,24,0,0,24,93.37903718431076
+Concurrency,4 slots,3,recover,event,none,24,4,0,0,50,True,False,True,False,False,207.447,27.479,0.0,24,0,0,24,115.69220089950686
+Concurrency,8 slots,3,recover,event,none,24,8,0,0,50,True,False,True,False,False,188.9,27.834,0.0,24,0,0,24,127.0513499205929
+Failure count,naive / 0 victims,3,naive,event,after-acquire,12,2,0,0,50,True,False,True,False,False,134.548,13.524,0.0,12,0,0,12,89.18750185807295
+Failure count,recover / 0 victims,3,recover,event,after-acquire,12,2,0,0,50,True,False,True,False,False,128.219,14.762,0.0,12,0,0,12,93.58987357567912
+Failure count,naive / 1 victims,3,naive,event,after-acquire,12,2,1,1,50,False,True,True,False,False,191.382,13.262,0.0,12,1,0,11,57.47666969725471
+Failure count,recover / 1 victims,3,recover,event,after-acquire,12,2,1,1,50,True,False,True,False,False,145.655,15.375,1.655,12,0,1,11,75.52092272836497
+Failure count,naive / 2 victims,3,naive,event,after-acquire,12,2,2,2,50,False,True,True,True,False,24.23,7.918,0.0,12,2,0,0,0.0
+Failure count,recover / 2 victims,3,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,127.236,14.303,2.532,12,0,2,10,78.59410858562042
+Failure count,naive / 3 victims,3,naive,event,after-acquire,12,2,3,2,50,False,True,True,True,False,20.493,7.027,0.0,12,2,0,0,0.0
+Failure count,recover / 3 victims,3,recover,event,after-acquire,12,2,3,3,50,True,False,True,False,False,104.488,11.478,2.028,12,0,3,9,86.13429293315978
+Crash checkpoint,after-acquire,3,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,105.836,11.986,2.301,12,0,2,10,94.48580823160361
+Crash checkpoint,before-release,3,recover,event,before-release,12,2,2,2,50,True,False,True,False,False,112.03,12.112,1.557,12,0,2,10,89.26180487369454
+Exit monitoring,event-driven,3,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,112.148,12.426,1.784,12,0,2,10,89.16788529443237
+Exit monitoring,poll / 10 ms,3,recover,poll,after-acquire,12,2,2,2,10,True,False,True,False,False,155.107,14.181,8.659,86,0,2,10,64.47162281521788
+Exit monitoring,poll / 50 ms,3,recover,poll,after-acquire,12,2,2,2,50,True,False,True,False,False,332.908,12.438,49.424,54,0,2,10,30.038328907686207
+Exit monitoring,poll / 100 ms,3,recover,poll,after-acquire,12,2,2,2,100,True,False,True,False,False,674.659,35.514,95.937,54,0,2,10,14.822302822611126
+Exit monitoring,poll / 100 ms,4,recover,poll,after-acquire,12,2,2,2,100,True,False,True,False,False,671.747,30.854,98.904,54,0,2,10,14.886556992439118
+Exit monitoring,poll / 50 ms,4,recover,poll,after-acquire,12,2,2,2,50,True,False,True,False,False,341.877,16.694,49.633,54,0,2,10,29.250285921544883
+Exit monitoring,poll / 10 ms,4,recover,poll,after-acquire,12,2,2,2,10,True,False,True,False,False,150.516,12.358,8.98,87,0,2,10,66.43811953546468
+Exit monitoring,event-driven,4,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,102.505,11.457,1.743,12,0,2,10,97.55621676991366
+Crash checkpoint,before-release,4,recover,event,before-release,12,2,2,2,50,True,False,True,False,False,121.295,13.042,2.127,12,0,2,10,82.443629168556
+Crash checkpoint,after-acquire,4,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,105.15,12.509,2.033,12,0,2,10,95.10223490252021
+Failure count,recover / 3 victims,4,recover,event,after-acquire,12,2,3,3,50,True,False,True,False,False,104.611,12.284,1.472,12,0,3,9,86.03301756029481
+Failure count,naive / 3 victims,4,naive,event,after-acquire,12,2,3,2,50,False,True,True,True,False,26.516,9.133,0.0,12,2,0,0,0.0
+Failure count,recover / 2 victims,4,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,259.943,15.57,2.666,12,0,2,10,38.46997226315
+Failure count,naive / 2 victims,4,naive,event,after-acquire,12,2,2,2,50,False,True,True,True,False,59.945,9.37,0.0,12,2,0,0,0.0
+Failure count,recover / 1 victims,4,recover,event,after-acquire,12,2,1,1,50,True,False,True,False,False,124.613,13.892,1.432,12,0,1,11,88.27329411859115
+Failure count,naive / 1 victims,4,naive,event,after-acquire,12,2,1,1,50,False,True,True,False,False,194.2,15.553,0.0,12,1,0,11,56.64263645726056
+Failure count,recover / 0 victims,4,recover,event,after-acquire,12,2,0,0,50,True,False,True,False,False,138.499,14.666,0.0,12,0,0,12,86.64322486082932
+Failure count,naive / 0 victims,4,naive,event,after-acquire,12,2,0,0,50,True,False,True,False,False,125.327,13.473,0.0,12,0,0,12,95.74951925762207
+Concurrency,8 slots,4,recover,event,none,24,8,0,0,50,True,False,True,False,False,183.836,29.901,0.0,24,0,0,24,130.55114341043102
+Concurrency,4 slots,4,recover,event,none,24,4,0,0,50,True,False,True,False,False,183.748,25.258,0.0,24,0,0,24,130.61366654330934
+Concurrency,2 slots,4,recover,event,none,24,2,0,0,50,True,False,True,False,False,252.066,24.952,0.0,24,0,0,24,95.21315845849897
+Concurrency,1 slots,4,recover,event,none,24,1,0,0,50,True,False,True,False,False,910.992,41.455,0.0,24,0,0,24,26.344907529374574
+Demand,48 jobs,4,recover,event,none,48,2,0,0,50,True,False,True,False,False,4510.463,95.928,0.0,48,0,0,48,10.641923013225028
+Demand,24 jobs,4,recover,event,none,24,2,0,0,50,True,False,True,False,False,867.321,82.227,0.0,24,0,0,24,27.671415773398774
+Demand,6 jobs,4,recover,event,none,6,2,0,0,50,True,False,True,False,False,155.038,12.281,0.0,6,0,0,6,38.70018963092919
+Demand,6 jobs,5,recover,event,none,6,2,0,0,50,True,False,True,False,False,439.633,16.356,0.0,6,0,0,6,13.647747098147773
+Demand,24 jobs,5,recover,event,none,24,2,0,0,50,True,False,True,False,False,893.908,69.539,0.0,24,0,0,24,26.84840050653982
+Demand,48 jobs,5,recover,event,none,48,2,0,0,50,True,False,True,False,False,1306.573,152.746,0.0,48,0,0,48,36.737327344128495
+Concurrency,1 slots,5,recover,event,none,24,1,0,0,50,True,False,True,False,False,418.263,27.847,0.0,24,0,0,24,57.380165111425114
+Concurrency,2 slots,5,recover,event,none,24,2,0,0,50,True,False,True,False,False,276.953,30.865,0.0,24,0,0,24,86.65730286366279
+Concurrency,4 slots,5,recover,event,none,24,4,0,0,50,True,False,True,False,False,243.074,32.584,0.0,24,0,0,24,98.73536453919382
+Concurrency,8 slots,5,recover,event,none,24,8,0,0,50,True,False,True,False,False,274.269,31.305,0.0,24,0,0,24,87.50533235619045
+Failure count,naive / 0 victims,5,naive,event,after-acquire,12,2,0,0,50,True,False,True,False,False,178.484,19.008,0.0,12,0,0,12,67.23291723627888
+Failure count,recover / 0 victims,5,recover,event,after-acquire,12,2,0,0,50,True,False,True,False,False,156.03,16.796,0.0,12,0,0,12,76.90828686791002
+Failure count,naive / 1 victims,5,naive,event,after-acquire,12,2,1,1,50,False,True,True,False,False,217.037,17.428,0.0,12,1,0,11,50.682602505563565
+Failure count,recover / 1 victims,5,recover,event,after-acquire,12,2,1,1,50,True,False,True,False,False,156.888,16.033,2.218,12,0,1,11,70.11371169241752
+Failure count,naive / 2 victims,5,naive,event,after-acquire,12,2,2,2,50,False,True,True,True,False,28.911,8.746,0.0,12,2,0,0,0.0
+Failure count,recover / 2 victims,5,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,162.27,18.488,3.441,12,0,2,10,61.62568558575214
+Failure count,naive / 3 victims,5,naive,event,after-acquire,12,2,3,2,50,False,True,True,True,False,24.357,10.253,0.0,12,2,0,0,0.0
+Failure count,recover / 3 victims,5,recover,event,after-acquire,12,2,3,3,50,True,False,True,False,False,122.693,13.224,1.977,12,0,3,9,73.35381806623035
+Crash checkpoint,after-acquire,5,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,131.638,13.594,2.794,12,0,2,10,75.96590650116228
+Crash checkpoint,before-release,5,recover,event,before-release,12,2,2,2,50,True,False,True,False,False,133.095,14.485,1.2,12,0,2,10,75.13430256583644
+Exit monitoring,event-driven,5,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,111.548,11.781,1.92,12,0,2,10,89.6475060063829
+Exit monitoring,poll / 10 ms,5,recover,poll,after-acquire,12,2,2,2,10,True,False,True,False,False,134.242,12.592,9.136,74,0,2,10,74.49233473875539
+Exit monitoring,poll / 50 ms,5,recover,poll,after-acquire,12,2,2,2,50,True,False,True,False,False,353.397,21.259,52.245,54,0,2,10,28.296788031590534
+Exit monitoring,poll / 100 ms,5,recover,poll,after-acquire,12,2,2,2,100,True,False,True,False,False,649.129,20.333,102.696,54,0,2,10,15.405258430912808
+Exit monitoring,poll / 100 ms,6,recover,poll,after-acquire,12,2,2,2,100,True,False,True,False,False,663.353,29.8,96.838,54,0,2,10,15.074929939263109
+Exit monitoring,poll / 50 ms,6,recover,poll,after-acquire,12,2,2,2,50,True,False,True,False,False,346.823,19.77,49.017,54,0,2,10,28.83315120392823
+Exit monitoring,poll / 10 ms,6,recover,poll,after-acquire,12,2,2,2,10,True,False,True,False,False,199.874,19.044,10.136,102,0,2,10,50.03151985751023
+Exit monitoring,event-driven,6,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,151.566,18.306,3.668,12,0,2,10,65.97785783091194
+Crash checkpoint,before-release,6,recover,event,before-release,12,2,2,2,50,True,False,True,False,False,258.09,20.938,2.369,12,0,2,10,38.74617381533574
+Crash checkpoint,after-acquire,6,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,277.389,34.688,5.988,12,0,2,10,36.05045621852344
+Failure count,recover / 3 victims,6,recover,event,after-acquire,12,2,3,3,50,True,False,True,False,False,177.296,23.925,4.087,12,0,3,9,50.76256655536504
+Failure count,naive / 3 victims,6,naive,event,after-acquire,12,2,3,2,50,False,True,True,True,False,27.918,9.739,0.0,12,2,0,0,0.0
+Failure count,recover / 2 victims,6,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,125.598,12.056,2.188,12,0,2,10,79.61910221500342
+Failure count,naive / 2 victims,6,naive,event,after-acquire,12,2,2,2,50,False,True,True,True,False,22.06,7.123,0.0,12,2,0,0,0.0
+Failure count,recover / 1 victims,6,recover,event,after-acquire,12,2,1,1,50,True,False,True,False,False,124.106,12.653,1.512,12,0,1,11,88.63390972233414
+Failure count,naive / 1 victims,6,naive,event,after-acquire,12,2,1,1,50,False,True,True,False,False,154.791,11.835,0.0,12,1,0,11,71.06356312705519
+Failure count,recover / 0 victims,6,recover,event,after-acquire,12,2,0,0,50,True,False,True,False,False,116.084,11.83,0.0,12,0,0,12,103.37341924813066
+Failure count,naive / 0 victims,6,naive,event,after-acquire,12,2,0,0,50,True,False,True,False,False,125.533,13.833,0.0,12,0,0,12,95.5923940318482
+Concurrency,8 slots,6,recover,event,none,24,8,0,0,50,True,False,True,False,False,206.88,27.991,0.0,24,0,0,24,116.0092807424594
+Concurrency,4 slots,6,recover,event,none,24,4,0,0,50,True,False,True,False,False,206.277,27.489,0.0,24,0,0,24,116.34840529966986
+Concurrency,2 slots,6,recover,event,none,24,2,0,0,50,True,False,True,False,False,261.897,26.55,0.0,24,0,0,24,91.63907948544657
+Concurrency,1 slots,6,recover,event,none,24,1,0,0,50,True,False,True,False,False,461.168,29.112,0.0,24,0,0,24,52.04177219581584
+Demand,48 jobs,6,recover,event,none,48,2,0,0,50,True,False,True,False,False,600.77,66.577,0.0,48,0,0,48,79.89746492001932
+Demand,24 jobs,6,recover,event,none,24,2,0,0,50,True,False,True,False,False,256.366,26.228,0.0,24,0,0,24,93.6161581488965
+Demand,6 jobs,6,recover,event,none,6,2,0,0,50,True,False,True,False,False,72.658,9.309,0.0,6,0,0,6,82.57865617000192
+Demand,6 jobs,7,recover,event,none,6,2,0,0,50,True,False,True,False,False,60.517,7.044,0.0,6,0,0,6,99.14569459821207
+Demand,24 jobs,7,recover,event,none,24,2,0,0,50,True,False,True,False,False,276.912,27.494,0.0,24,0,0,24,86.67013347200556
+Demand,48 jobs,7,recover,event,none,48,2,0,0,50,True,False,True,False,False,493.425,53.053,0.0,48,0,0,48,97.27922176622587
+Concurrency,1 slots,7,recover,event,none,24,1,0,0,50,True,False,True,False,False,377.395,23.725,0.0,24,0,0,24,63.59384729527419
+Concurrency,2 slots,7,recover,event,none,24,2,0,0,50,True,False,True,False,False,340.965,29.279,0.0,24,0,0,24,70.38845629316792
+Concurrency,4 slots,7,recover,event,none,24,4,0,0,50,True,False,True,False,False,284.515,48.653,0.0,24,0,0,24,84.3540762349964
+Concurrency,8 slots,7,recover,event,none,24,8,0,0,50,True,False,True,False,False,246.07,34.135,0.0,24,0,0,24,97.53322225383022
+Failure count,naive / 0 victims,7,naive,event,after-acquire,12,2,0,0,50,True,False,True,False,False,145.228,16.769,0.0,12,0,0,12,82.6286941912028
+Failure count,recover / 0 victims,7,recover,event,after-acquire,12,2,0,0,50,True,False,True,False,False,161.586,17.962,0.0,12,0,0,12,74.26385949277784
+Failure count,naive / 1 victims,7,naive,event,after-acquire,12,2,1,1,50,False,True,True,False,False,260.527,18.118,0.0,12,1,0,11,42.22211133586922
+Failure count,recover / 1 victims,7,recover,event,after-acquire,12,2,1,1,50,True,False,True,False,False,380.486,25.519,3.637,12,0,1,11,28.910393549302736
+Failure count,naive / 2 victims,7,naive,event,after-acquire,12,2,2,2,50,False,True,True,True,False,36.223,12.329,0.0,12,2,0,0,0.0
+Failure count,recover / 2 victims,7,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,255.534,17.195,3.431,12,0,2,10,39.13373562813559
+Failure count,naive / 3 victims,7,naive,event,after-acquire,12,2,3,2,50,False,True,True,True,False,35.096,12.303,0.0,12,2,0,0,0.0
+Failure count,recover / 3 victims,7,recover,event,after-acquire,12,2,3,3,50,True,False,True,False,False,284.367,21.22,4.863,12,0,3,9,31.649242000654084
+Crash checkpoint,after-acquire,7,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,353.553,44.94,6.756,12,0,2,10,28.28430249495832
+Crash checkpoint,before-release,7,recover,event,before-release,12,2,2,2,50,True,False,True,False,False,373.734,40.462,3.517,12,0,2,10,26.75699829290351
+Exit monitoring,event-driven,7,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,350.965,22.399,6.836,12,0,2,10,28.492869659367745
+Exit monitoring,poll / 10 ms,7,recover,poll,after-acquire,12,2,2,2,10,True,False,True,False,False,378.453,34.9,8.509,176,0,2,10,26.423360364430987
+Exit monitoring,poll / 50 ms,7,recover,poll,after-acquire,12,2,2,2,50,True,False,True,False,False,499.931,32.21,47.65,68,0,2,10,20.00276038093257
+Exit monitoring,poll / 100 ms,7,recover,poll,after-acquire,12,2,2,2,100,True,False,True,False,False,688.16,34.685,93.478,54,0,2,10,14.531504301325274
+Exit monitoring,poll / 100 ms,8,recover,poll,after-acquire,12,2,2,2,100,True,False,True,False,False,671.798,31.932,100.559,54,0,2,10,14.885426869386333
+Exit monitoring,poll / 50 ms,8,recover,poll,after-acquire,12,2,2,2,50,True,False,True,False,False,375.969,28.198,52.2,54,0,2,10,26.59793759591881
+Exit monitoring,poll / 10 ms,8,recover,poll,after-acquire,12,2,2,2,10,True,False,True,False,False,188.922,20.806,8.943,99,0,2,10,52.931897820264446
+Exit monitoring,event-driven,8,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,215.475,22.174,4.73,12,0,2,10,46.40909618285184
+Crash checkpoint,before-release,8,recover,event,before-release,12,2,2,2,50,True,False,True,False,False,262.932,21.001,12.622,12,0,2,10,38.032647224377406
+Crash checkpoint,after-acquire,8,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,357.559,23.571,4.862,12,0,2,10,27.967412371105187
+Failure count,recover / 3 victims,8,recover,event,after-acquire,12,2,3,3,50,True,False,True,False,False,195.611,19.539,3.351,12,0,3,9,46.009682482069
+Failure count,naive / 3 victims,8,naive,event,after-acquire,12,2,3,2,50,False,True,True,True,False,36.706,13.809,0.0,12,2,0,0,0.0
+Failure count,recover / 2 victims,8,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,185.836,22.729,3.57,12,0,2,10,53.81088701866161
+Failure count,naive / 2 victims,8,naive,event,after-acquire,12,2,2,2,50,False,True,True,True,False,78.853,26.509,0.0,12,2,0,0,0.0
+Failure count,recover / 1 victims,8,recover,event,after-acquire,12,2,1,1,50,True,False,True,False,False,190.884,22.644,3.667,12,0,1,11,57.62662140357495
+Failure count,naive / 1 victims,8,naive,event,after-acquire,12,2,1,1,50,False,True,True,False,False,344.325,24.286,0.0,12,1,0,11,31.946562114281566
+Failure count,recover / 0 victims,8,recover,event,after-acquire,12,2,0,0,50,True,False,True,False,False,136.976,18.107,0.0,12,0,0,12,87.60658801541877
+Failure count,naive / 0 victims,8,naive,event,after-acquire,12,2,0,0,50,True,False,True,False,False,132.698,15.104,0.0,12,0,0,12,90.43090325400533
+Concurrency,8 slots,8,recover,event,none,24,8,0,0,50,True,False,True,False,False,211.828,33.28,0.0,24,0,0,24,113.2994693808184
+Concurrency,4 slots,8,recover,event,none,24,4,0,0,50,True,False,True,False,False,212.095,25.621,0.0,24,0,0,24,113.15684009524034
+Concurrency,2 slots,8,recover,event,none,24,2,0,0,50,True,False,True,False,False,285.935,27.35,0.0,24,0,0,24,83.93516008883138
+Concurrency,1 slots,8,recover,event,none,24,1,0,0,50,True,False,True,False,False,572.201,38.722,0.0,24,0,0,24,41.94330313998053
+Demand,48 jobs,8,recover,event,none,48,2,0,0,50,True,False,True,False,False,528.898,62.241,0.0,48,0,0,48,90.75473909903232
+Demand,24 jobs,8,recover,event,none,24,2,0,0,50,True,False,True,False,False,231.98,23.016,0.0,24,0,0,24,103.45719458574015
+Demand,6 jobs,8,recover,event,none,6,2,0,0,50,True,False,True,False,False,59.125,7.126,0.0,6,0,0,6,101.4799154334038
+Demand,6 jobs,9,recover,event,none,6,2,0,0,50,True,False,True,False,False,62.188,7.22,0.0,6,0,0,6,96.48163632855213
+Demand,24 jobs,9,recover,event,none,24,2,0,0,50,True,False,True,False,False,240.206,25.345,0.0,24,0,0,24,99.9142402770955
+Demand,48 jobs,9,recover,event,none,48,2,0,0,50,True,False,True,False,False,751.843,62.585,0.0,48,0,0,48,63.84311618250087
+Concurrency,1 slots,9,recover,event,none,24,1,0,0,50,True,False,True,False,False,432.604,27.781,0.0,24,0,0,24,55.47798910782147
+Concurrency,2 slots,9,recover,event,none,24,2,0,0,50,True,False,True,False,False,374.854,38.784,0.0,24,0,0,24,64.02492703826023
+Concurrency,4 slots,9,recover,event,none,24,4,0,0,50,True,False,True,False,False,385.337,45.971,0.0,24,0,0,24,62.28314436454325
+Concurrency,8 slots,9,recover,event,none,24,8,0,0,50,True,False,True,False,False,482.052,54.851,0.0,24,0,0,24,49.787159891463986
+Failure count,naive / 0 victims,9,naive,event,after-acquire,12,2,0,0,50,True,False,True,False,False,311.603,29.902,0.0,12,0,0,12,38.51054065589869
+Failure count,recover / 0 victims,9,recover,event,after-acquire,12,2,0,0,50,True,False,True,False,False,324.382,25.207,0.0,12,0,0,12,36.99342133657231
+Failure count,naive / 1 victims,9,naive,event,after-acquire,12,2,1,1,50,False,True,True,False,False,297.286,24.083,0.0,12,1,0,11,37.00140605343003
+Failure count,recover / 1 victims,9,recover,event,after-acquire,12,2,1,1,50,True,False,True,False,False,211.55,21.578,3.976,12,0,1,11,51.99716379106594
+Failure count,naive / 2 victims,9,naive,event,after-acquire,12,2,2,2,50,False,True,True,True,False,32.01,9.915,0.0,12,2,0,0,0.0
+Failure count,recover / 2 victims,9,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,219.451,18.816,3.095,12,0,2,10,45.5682589735294
+Failure count,naive / 3 victims,9,naive,event,after-acquire,12,2,3,2,50,False,True,True,True,False,57.766,15.307,0.0,12,2,0,0,0.0
+Failure count,recover / 3 victims,9,recover,event,after-acquire,12,2,3,3,50,True,False,True,False,False,123.578,16.993,3.787,12,0,3,9,72.8284969816634
+Crash checkpoint,after-acquire,9,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,108.434,11.866,2.173,12,0,2,10,92.22199679067451
+Crash checkpoint,before-release,9,recover,event,before-release,12,2,2,2,50,True,False,True,False,False,126.838,13.836,1.219,12,0,2,10,78.84072596540469
+Exit monitoring,event-driven,9,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,117.119,14.978,3.12,12,0,2,10,85.38324268479069
+Exit monitoring,poll / 10 ms,9,recover,poll,after-acquire,12,2,2,2,10,True,False,True,False,False,146.941,14.863,7.401,84,0,2,10,68.05452528565887
+Exit monitoring,poll / 50 ms,9,recover,poll,after-acquire,12,2,2,2,50,True,False,True,False,False,343.597,15.308,49.104,54,0,2,10,29.103862955730115
+Exit monitoring,poll / 100 ms,9,recover,poll,after-acquire,12,2,2,2,100,True,False,True,False,False,657.781,27.532,99.73,54,0,2,10,15.202628230368468
+Exit monitoring,poll / 100 ms,10,recover,poll,after-acquire,12,2,2,2,100,True,False,True,False,False,653.73,18.668,99.228,54,0,2,10,15.29683508482095
+Exit monitoring,poll / 50 ms,10,recover,poll,after-acquire,12,2,2,2,50,True,False,True,False,False,341.029,16.357,49.573,54,0,2,10,29.323019449958803
+Exit monitoring,poll / 10 ms,10,recover,poll,after-acquire,12,2,2,2,10,True,False,True,False,False,274.255,28.105,8.009,134,0,2,10,36.46241636433246
+Exit monitoring,event-driven,10,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,92.658,8.797,1.589,12,0,2,10,107.92376265406116
+Crash checkpoint,before-release,10,recover,event,before-release,12,2,2,2,50,True,False,True,False,False,118.217,11.883,1.186,12,0,2,10,84.59020276271602
+Crash checkpoint,after-acquire,10,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,99.767,10.238,1.785,12,0,2,10,100.23354415788788
+Failure count,recover / 3 victims,10,recover,event,after-acquire,12,2,3,3,50,True,False,True,False,False,88.099,10.043,1.542,12,0,3,9,102.15779974801076
+Failure count,naive / 3 victims,10,naive,event,after-acquire,12,2,3,2,50,False,True,True,True,False,16.832,5.648,0.0,12,2,0,0,0.0
+Failure count,recover / 2 victims,10,recover,event,after-acquire,12,2,2,2,50,True,False,True,False,False,93.009,9.949,1.598,12,0,2,10,107.51647690008494
+Failure count,naive / 2 victims,10,naive,event,after-acquire,12,2,2,2,50,False,True,True,True,False,16.555,5.591,0.0,12,2,0,0,0.0
+Failure count,recover / 1 victims,10,recover,event,after-acquire,12,2,1,1,50,True,False,True,False,False,109.543,10.646,1.092,12,0,1,11,100.4171877710123
+Failure count,naive / 1 victims,10,naive,event,after-acquire,12,2,1,1,50,False,True,True,False,False,137.42,9.334,0.0,12,1,0,11,80.04657255130259
+Failure count,recover / 0 victims,10,recover,event,after-acquire,12,2,0,0,50,True,False,True,False,False,123.644,12.07,0.0,12,0,0,12,97.05282908996797
+Failure count,naive / 0 victims,10,naive,event,after-acquire,12,2,0,0,50,True,False,True,False,False,113.964,12.703,0.0,12,0,0,12,105.29640939243971
+Concurrency,8 slots,10,recover,event,none,24,8,0,0,50,True,False,True,False,False,177.247,23.338,0.0,24,0,0,24,135.4042663627593
+Concurrency,4 slots,10,recover,event,none,24,4,0,0,50,True,False,True,False,False,270.687,41.305,0.0,24,0,0,24,88.66329007303638
+Concurrency,2 slots,10,recover,event,none,24,2,0,0,50,True,False,True,False,False,259.606,28.148,0.0,24,0,0,24,92.44778626071816
+Concurrency,1 slots,10,recover,event,none,24,1,0,0,50,True,False,True,False,False,379.505,27.86,0.0,24,0,0,24,63.24027351418295
+Demand,48 jobs,10,recover,event,none,48,2,0,0,50,True,False,True,False,False,819.457,65.96,0.0,48,0,0,48,58.575373692579355
+Demand,24 jobs,10,recover,event,none,24,2,0,0,50,True,False,True,False,False,333.456,31.251,0.0,24,0,0,24,71.97351374694112
+Demand,6 jobs,10,recover,event,none,6,2,0,0,50,True,False,True,False,False,103.516,13.626,0.0,6,0,0,6,57.96205417519997

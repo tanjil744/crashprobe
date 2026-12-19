@@ -30,7 +30,7 @@
 
 ## Remaining course-submission work
 
-Prepare the final course report and presentation using verified measurements. Further technical extensions could add payload-size variation, additional checkpoints, and broader bounded test reduction. Supervisor crash recovery and arbitrary application instrumentation would require separate designs.
+The [technical submission report](submission/README.md) is prepared with STAR challenge descriptions and verified measurements. A presentation remains separate work. Further technical extensions could add payload-size variation, additional checkpoints, and broader bounded test reduction. Supervisor crash recovery and arbitrary application instrumentation would require separate designs.
 
 ## Demonstration story
 

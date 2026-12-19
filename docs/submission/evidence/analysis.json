@@ -1,0 +1,1251 @@
+{
+  "runs": 210,
+  "expected_outcomes": 210,
+  "unexpected_outcomes": 0,
+  "baseline_failures": 30,
+  "recovery_passes": 170,
+  "conditions": [
+    {
+      "group": "Demand",
+      "condition": "6 jobs",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 6,
+        "slots": 2,
+        "victims": 0,
+        "fault": "none",
+        "policy": "recover",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 70.48,
+          "min": 59.125,
+          "max": 439.633
+        },
+        "supervisor_cpu_ms": {
+          "median": 9.029499999999999,
+          "min": 7.044,
+          "max": 20.548
+        },
+        "mean_recovery_ms": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "reaper_checks": {
+          "median": 6.0,
+          "min": 6,
+          "max": 6
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "completed": {
+          "median": 6.0,
+          "min": 6,
+          "max": 6
+        },
+        "jobs_per_second": {
+          "median": 85.2119072188477,
+          "min": 13.647747098147773,
+          "max": 101.4799154334038
+        }
+      }
+    },
+    {
+      "group": "Demand",
+      "condition": "24 jobs",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 24,
+        "slots": 2,
+        "victims": 0,
+        "fault": "none",
+        "policy": "recover",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 281.91549999999995,
+          "min": 231.98,
+          "max": 893.908
+        },
+        "supervisor_cpu_ms": {
+          "median": 28.8615,
+          "min": 23.016,
+          "max": 82.227
+        },
+        "mean_recovery_ms": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "reaper_checks": {
+          "median": 24.0,
+          "min": 24,
+          "max": 24
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "completed": {
+          "median": 24.0,
+          "min": 24,
+          "max": 24
+        },
+        "jobs_per_second": {
+          "median": 85.15871731334343,
+          "min": 26.84840050653982,
+          "max": 103.45719458574015
+        }
+      }
+    },
+    {
+      "group": "Demand",
+      "condition": "48 jobs",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 48,
+        "slots": 2,
+        "victims": 0,
+        "fault": "none",
+        "policy": "recover",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 676.3064999999999,
+          "min": 493.425,
+          "max": 4510.463
+        },
+        "supervisor_cpu_ms": {
+          "median": 64.2725,
+          "min": 53.053,
+          "max": 152.746
+        },
+        "mean_recovery_ms": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "reaper_checks": {
+          "median": 48.0,
+          "min": 48,
+          "max": 48
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "completed": {
+          "median": 48.0,
+          "min": 48,
+          "max": 48
+        },
+        "jobs_per_second": {
+          "median": 71.8702905512601,
+          "min": 10.641923013225028,
+          "max": 97.27922176622587
+        }
+      }
+    },
+    {
+      "group": "Concurrency",
+      "condition": "1 slots",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 24,
+        "slots": 1,
+        "victims": 0,
+        "fault": "none",
+        "policy": "recover",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 430.108,
+          "min": 377.395,
+          "max": 910.992
+        },
+        "supervisor_cpu_ms": {
+          "median": 27.8535,
+          "min": 23.725,
+          "max": 44.355
+        },
+        "mean_recovery_ms": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "reaper_checks": {
+          "median": 24.0,
+          "min": 24,
+          "max": 24
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "completed": {
+          "median": 24.0,
+          "min": 24,
+          "max": 24
+        },
+        "jobs_per_second": {
+          "median": 55.80181786102092,
+          "min": 26.344907529374574,
+          "max": 63.59384729527419
+        }
+      }
+    },
+    {
+      "group": "Concurrency",
+      "condition": "2 slots",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 24,
+        "slots": 2,
+        "victims": 0,
+        "fault": "none",
+        "policy": "recover",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 281.44399999999996,
+          "min": 252.066,
+          "max": 636.564
+        },
+        "supervisor_cpu_ms": {
+          "median": 27.8275,
+          "min": 24.952,
+          "max": 48.928
+        },
+        "mean_recovery_ms": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "reaper_checks": {
+          "median": 24.0,
+          "min": 24,
+          "max": 24
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "completed": {
+          "median": 24.0,
+          "min": 24,
+          "max": 24
+        },
+        "jobs_per_second": {
+          "median": 85.29623147624709,
+          "min": 37.70241483967048,
+          "max": 95.21315845849897
+        }
+      }
+    },
+    {
+      "group": "Concurrency",
+      "condition": "4 slots",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 24,
+        "slots": 4,
+        "victims": 0,
+        "fault": "none",
+        "policy": "recover",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 252.18550000000002,
+          "min": 183.748,
+          "max": 405.566
+        },
+        "supervisor_cpu_ms": {
+          "median": 32.324,
+          "min": 25.258,
+          "max": 57.228
+        },
+        "mean_recovery_ms": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "reaper_checks": {
+          "median": 24.0,
+          "min": 24,
+          "max": 24
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "completed": {
+          "median": 24.0,
+          "min": 24,
+          "max": 24
+        },
+        "jobs_per_second": {
+          "median": 95.29243456296422,
+          "min": 59.17655819274792,
+          "max": 130.61366654330934
+        }
+      }
+    },
+    {
+      "group": "Concurrency",
+      "condition": "8 slots",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 24,
+        "slots": 8,
+        "victims": 0,
+        "fault": "none",
+        "policy": "recover",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 221.5635,
+          "min": 177.247,
+          "max": 503.998
+        },
+        "supervisor_cpu_ms": {
+          "median": 30.603,
+          "min": 23.338,
+          "max": 61.786
+        },
+        "mean_recovery_ms": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "reaper_checks": {
+          "median": 24.0,
+          "min": 24,
+          "max": 24
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "completed": {
+          "median": 24.0,
+          "min": 24,
+          "max": 24
+        },
+        "jobs_per_second": {
+          "median": 108.53063344051188,
+          "min": 47.61923658427216,
+          "max": 135.4042663627593
+        }
+      }
+    },
+    {
+      "group": "Failure count",
+      "condition": "naive / 0 victims",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 12,
+        "slots": 2,
+        "victims": 0,
+        "fault": "after-acquire",
+        "policy": "naive",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 133.623,
+          "min": 113.964,
+          "max": 311.603
+        },
+        "supervisor_cpu_ms": {
+          "median": 14.809,
+          "min": 12.703,
+          "max": 29.902
+        },
+        "mean_recovery_ms": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "reaper_checks": {
+          "median": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "completed": {
+          "median": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "jobs_per_second": {
+          "median": 89.80920255603914,
+          "min": 38.51054065589869,
+          "max": 105.29640939243971
+        }
+      }
+    },
+    {
+      "group": "Failure count",
+      "condition": "recover / 0 victims",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 12,
+        "slots": 2,
+        "victims": 0,
+        "fault": "after-acquire",
+        "policy": "recover",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 137.7375,
+          "min": 116.084,
+          "max": 324.382
+        },
+        "supervisor_cpu_ms": {
+          "median": 15.779,
+          "min": 11.83,
+          "max": 25.207
+        },
+        "mean_recovery_ms": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "reaper_checks": {
+          "median": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "completed": {
+          "median": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "jobs_per_second": {
+          "median": 87.12490643812404,
+          "min": 36.99342133657231,
+          "max": 103.37341924813066
+        }
+      }
+    },
+    {
+      "group": "Failure count",
+      "condition": "naive / 1 victims",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 12,
+        "slots": 2,
+        "victims": 1,
+        "fault": "after-acquire",
+        "policy": "naive",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 206.2135,
+          "min": 137.42,
+          "max": 344.325
+        },
+        "supervisor_cpu_ms": {
+          "median": 16.5925,
+          "min": 9.334,
+          "max": 24.286
+        },
+        "mean_recovery_ms": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "reaper_checks": {
+          "median": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "leaked": {
+          "median": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "reclaimed": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "completed": {
+          "median": 11.0,
+          "min": 11,
+          "max": 11
+        },
+        "jobs_per_second": {
+          "median": 53.35063661110528,
+          "min": 31.946562114281566,
+          "max": 80.04657255130259
+        }
+      }
+    },
+    {
+      "group": "Failure count",
+      "condition": "recover / 1 victims",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 12,
+        "slots": 2,
+        "victims": 1,
+        "fault": "after-acquire",
+        "policy": "recover",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 151.2715,
+          "min": 109.543,
+          "max": 380.486
+        },
+        "supervisor_cpu_ms": {
+          "median": 16.421,
+          "min": 10.646,
+          "max": 26.145
+        },
+        "mean_recovery_ms": {
+          "median": 1.883,
+          "min": 1.092,
+          "max": 3.976
+        },
+        "reaper_checks": {
+          "median": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 1.0,
+          "min": 1,
+          "max": 1
+        },
+        "completed": {
+          "median": 11.0,
+          "min": 11,
+          "max": 11
+        },
+        "jobs_per_second": {
+          "median": 72.81731721039125,
+          "min": 28.910393549302736,
+          "max": 100.4171877710123
+        }
+      }
+    },
+    {
+      "group": "Failure count",
+      "condition": "naive / 2 victims",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 12,
+        "slots": 2,
+        "victims": 2,
+        "fault": "after-acquire",
+        "policy": "naive",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 31.182,
+          "min": 16.555,
+          "max": 78.853
+        },
+        "supervisor_cpu_ms": {
+          "median": 9.642499999999998,
+          "min": 5.591,
+          "max": 28.166
+        },
+        "mean_recovery_ms": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "reaper_checks": {
+          "median": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "leaked": {
+          "median": 2.0,
+          "min": 2,
+          "max": 2
+        },
+        "reclaimed": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "completed": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "jobs_per_second": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "group": "Failure count",
+      "condition": "recover / 2 victims",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 12,
+        "slots": 2,
+        "victims": 2,
+        "fault": "after-acquire",
+        "policy": "recover",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 174.053,
+          "min": 93.009,
+          "max": 259.943
+        },
+        "supervisor_cpu_ms": {
+          "median": 16.695999999999998,
+          "min": 9.949,
+          "max": 40.478
+        },
+        "mean_recovery_ms": {
+          "median": 2.8805,
+          "min": 1.598,
+          "max": 3.713
+        },
+        "reaper_checks": {
+          "median": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 2.0,
+          "min": 2,
+          "max": 2
+        },
+        "completed": {
+          "median": 10.0,
+          "min": 10,
+          "max": 10
+        },
+        "jobs_per_second": {
+          "median": 57.71828630220688,
+          "min": 38.46997226315,
+          "max": 107.51647690008494
+        }
+      }
+    },
+    {
+      "group": "Failure count",
+      "condition": "naive / 3 victims",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 12,
+        "slots": 2,
+        "victims": 3,
+        "fault": "after-acquire",
+        "policy": "naive",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 27.217,
+          "min": 16.832,
+          "max": 57.766
+        },
+        "supervisor_cpu_ms": {
+          "median": 9.996,
+          "min": 5.648,
+          "max": 15.307
+        },
+        "mean_recovery_ms": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "reaper_checks": {
+          "median": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "leaked": {
+          "median": 2.0,
+          "min": 2,
+          "max": 2
+        },
+        "reclaimed": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "completed": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "jobs_per_second": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    {
+      "group": "Failure count",
+      "condition": "recover / 3 victims",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 12,
+        "slots": 2,
+        "victims": 3,
+        "fault": "after-acquire",
+        "policy": "recover",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 131.3755,
+          "min": 88.099,
+          "max": 284.367
+        },
+        "supervisor_cpu_ms": {
+          "median": 16.2765,
+          "min": 10.043,
+          "max": 26.379
+        },
+        "mean_recovery_ms": {
+          "median": 2.774,
+          "min": 1.472,
+          "max": 4.863
+        },
+        "reaper_checks": {
+          "median": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 3.0,
+          "min": 3,
+          "max": 3
+        },
+        "completed": {
+          "median": 9.0,
+          "min": 9,
+          "max": 9
+        },
+        "jobs_per_second": {
+          "median": 68.74810635119255,
+          "min": 31.649242000654084,
+          "max": 102.15779974801076
+        }
+      }
+    },
+    {
+      "group": "Crash checkpoint",
+      "condition": "after-acquire",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 12,
+        "slots": 2,
+        "victims": 2,
+        "fault": "after-acquire",
+        "policy": "recover",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 123.4005,
+          "min": 99.767,
+          "max": 357.559
+        },
+        "supervisor_cpu_ms": {
+          "median": 13.556999999999999,
+          "min": 10.238,
+          "max": 44.94
+        },
+        "mean_recovery_ms": {
+          "median": 2.588,
+          "min": 1.785,
+          "max": 10.374
+        },
+        "reaper_checks": {
+          "median": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 2.0,
+          "min": 2,
+          "max": 2
+        },
+        "completed": {
+          "median": 10.0,
+          "min": 10,
+          "max": 10
+        },
+        "jobs_per_second": {
+          "median": 81.39967563537488,
+          "min": 27.967412371105187,
+          "max": 100.23354415788788
+        }
+      }
+    },
+    {
+      "group": "Crash checkpoint",
+      "condition": "before-release",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 12,
+        "slots": 2,
+        "victims": 2,
+        "fault": "before-release",
+        "policy": "recover",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 129.9665,
+          "min": 112.03,
+          "max": 770.593
+        },
+        "supervisor_cpu_ms": {
+          "median": 14.160499999999999,
+          "min": 11.883,
+          "max": 40.462
+        },
+        "mean_recovery_ms": {
+          "median": 1.8419999999999999,
+          "min": 1.186,
+          "max": 12.622
+        },
+        "reaper_checks": {
+          "median": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 2.0,
+          "min": 2,
+          "max": 2
+        },
+        "completed": {
+          "median": 10.0,
+          "min": 10,
+          "max": 10
+        },
+        "jobs_per_second": {
+          "median": 76.98751426562056,
+          "min": 12.97701899705811,
+          "max": 89.26180487369454
+        }
+      }
+    },
+    {
+      "group": "Exit monitoring",
+      "condition": "event-driven",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 12,
+        "slots": 2,
+        "victims": 2,
+        "fault": "after-acquire",
+        "policy": "recover",
+        "monitor": "event",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 114.6335,
+          "min": 92.658,
+          "max": 350.965
+        },
+        "supervisor_cpu_ms": {
+          "median": 13.867999999999999,
+          "min": 8.797,
+          "max": 25.548
+        },
+        "mean_recovery_ms": {
+          "median": 2.54,
+          "min": 1.589,
+          "max": 6.836
+        },
+        "reaper_checks": {
+          "median": 12.0,
+          "min": 12,
+          "max": 12
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 2.0,
+          "min": 2,
+          "max": 2
+        },
+        "completed": {
+          "median": 10.0,
+          "min": 10,
+          "max": 10
+        },
+        "jobs_per_second": {
+          "median": 87.27556398961153,
+          "min": 28.492869659367745,
+          "max": 107.92376265406116
+        }
+      }
+    },
+    {
+      "group": "Exit monitoring",
+      "condition": "poll / 10 ms",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 12,
+        "slots": 2,
+        "victims": 2,
+        "fault": "after-acquire",
+        "policy": "recover",
+        "monitor": "poll",
+        "poll_ms": 10,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 172.0145,
+          "min": 134.242,
+          "max": 884.283
+        },
+        "supervisor_cpu_ms": {
+          "median": 16.9535,
+          "min": 12.358,
+          "max": 34.9
+        },
+        "mean_recovery_ms": {
+          "median": 8.961500000000001,
+          "min": 7.401,
+          "max": 11.643
+        },
+        "reaper_checks": {
+          "median": 93.0,
+          "min": 74,
+          "max": 267
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 2.0,
+          "min": 2,
+          "max": 2
+        },
+        "completed": {
+          "median": 10.0,
+          "min": 10,
+          "max": 10
+        },
+        "jobs_per_second": {
+          "median": 58.70176031774116,
+          "min": 11.308596908455778,
+          "max": 74.49233473875539
+        }
+      }
+    },
+    {
+      "group": "Exit monitoring",
+      "condition": "poll / 50 ms",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 12,
+        "slots": 2,
+        "victims": 2,
+        "fault": "after-acquire",
+        "policy": "recover",
+        "monitor": "poll",
+        "poll_ms": 50,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 345.21,
+          "min": 332.908,
+          "max": 499.931
+        },
+        "supervisor_cpu_ms": {
+          "median": 20.067,
+          "min": 12.438,
+          "max": 55.191
+        },
+        "mean_recovery_ms": {
+          "median": 49.4985,
+          "min": 47.65,
+          "max": 58.402
+        },
+        "reaper_checks": {
+          "median": 54.0,
+          "min": 54,
+          "max": 68
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 2.0,
+          "min": 2,
+          "max": 2
+        },
+        "completed": {
+          "median": 10.0,
+          "min": 10,
+          "max": 10
+        },
+        "jobs_per_second": {
+          "median": 28.968507079829173,
+          "min": 20.00276038093257,
+          "max": 30.038328907686207
+        }
+      }
+    },
+    {
+      "group": "Exit monitoring",
+      "condition": "poll / 100 ms",
+      "n": 10,
+      "expected": 10,
+      "configuration": {
+        "jobs": 12,
+        "slots": 2,
+        "victims": 2,
+        "fault": "after-acquire",
+        "policy": "recover",
+        "monitor": "poll",
+        "poll_ms": 100,
+        "timeout": 10000
+      },
+      "metrics": {
+        "wall_ms": {
+          "median": 660.8399999999999,
+          "min": 648.847,
+          "max": 688.16
+        },
+        "supervisor_cpu_ms": {
+          "median": 30.326999999999998,
+          "min": 18.668,
+          "max": 35.514
+        },
+        "mean_recovery_ms": {
+          "median": 99.066,
+          "min": 93.478,
+          "max": 102.696
+        },
+        "reaper_checks": {
+          "median": 54.0,
+          "min": 54,
+          "max": 54
+        },
+        "leaked": {
+          "median": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "reclaimed": {
+          "median": 2.0,
+          "min": 2,
+          "max": 2
+        },
+        "completed": {
+          "median": 10.0,
+          "min": 10,
+          "max": 10
+        },
+        "jobs_per_second": {
+          "median": 15.132474744409134,
+          "min": 14.531504301325274,
+          "max": 15.411953819621575
+        }
+      }
+    }
+  ],
+  "environment": {
+    "generated_at": "2026-12-19T17:26:47.601432+00:00",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "revision": "d521f457329ad67b031ac45faf588d08de9e36f8",
+    "working_tree_modified": false,
+    "payload_bytes_per_worker": 32768,
+    "method": "Interleaved repetitions; alternating condition order; medians with observed min/max.",
+    "limits": "Generated 32 KiB file workload, instrumented workers, two crash checkpoints, supervisor survives. CPU measurements exclude worker CPU. Charts include startup, IPC, file I/O, and trace overhead. Throughput comparisons use healthy runs only."
+  },
+  "figures": [
+    "figures/demand.svg",
+    "figures/demand.png",
+    "figures/concurrency.svg",
+    "figures/concurrency.png",
+    "figures/failures.svg",
+    "figures/failures.png",
+    "figures/checkpoints.svg",
+    "figures/checkpoints.png",
+    "figures/monitoring.svg",
+    "figures/monitoring.png",
+    "figures/monitor-cpu.svg",
+    "figures/monitor-cpu.png"
+  ]
+}
