@@ -101,6 +101,7 @@ POSIX thread and semaphore functions are library APIs; the separate process, IPC
 - Final capacity accounting balances available, held, and deliberately leaked permits.
 - All permits are restored after recovery.
 - Every job that was not deliberately terminated completes before the deadline.
+- A pool with zero available permits and zero active owners is detected as a resource stall; this is distinct from a slow run exceeding its safety deadline.
 - The requested number of fault injections actually occurred.
 - Generated output is read back and verified by the native worker.
 

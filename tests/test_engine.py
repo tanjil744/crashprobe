@@ -16,7 +16,7 @@ class EngineTests(unittest.TestCase):
         folder = Path(workspace.name)
         result = subprocess.run([str(BINARY), "--output-dir", str(folder),
                                  "--report", str(folder / "result.json"),
-                                 "--timeout-ms", "800", *extra], capture_output=True,
+                                 "--timeout-ms", "4000", *extra], capture_output=True,
                                 text=True, timeout=10)
         self.assertIn(result.returncode, (0, 2), result.stderr)
         data = json.loads((folder / "result.json").read_text())
@@ -59,11 +59,20 @@ class EngineTests(unittest.TestCase):
         result, data, trace, _ = self.run_engine("--policy", "naive", "--timeout-ms", "250")
         self.assertEqual(result.returncode, 2)
         self.assertFalse(data["passed"])
-        self.assertTrue(data["timed_out"])
+        self.assertFalse(data["timed_out"])
+        self.assertTrue(data["resource_stalled"])
         self.assertEqual(data["leaked"], 2)
         self.assertEqual(data["cancelled"], 4)
         self.assertTrue(data["capacity_accounting_ok"])
         self.assertEqual(sum(e["event"] == "permit-lost" for e in trace), 2)
+
+    def test_deadline_does_not_claim_resource_exhaustion(self):
+        result, data, _, _ = self.run_engine("--monitor", "poll", "--poll-ms", "1000",
+                                            "--timeout-ms", "50", "--victims", "1")
+        self.assertEqual(result.returncode, 2)
+        self.assertTrue(data["timed_out"])
+        self.assertFalse(data["resource_stalled"])
+        self.assertFalse(data["passed"])
 
     def test_one_leak_is_failure_even_if_other_jobs_finish(self):
         result, data, trace, folder = self.run_engine("--policy", "naive", "--victims", "1")

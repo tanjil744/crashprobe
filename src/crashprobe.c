@@ -278,10 +278,10 @@ int main(int argc, char **argv) {
     }
     int remaining = c.jobs, completed = 0, injected = 0, reclaimed = 0;
     int leaked = 0, cancelled = 0, unexpected = 0, active = 0, max_active = 0;
-    bool timeout = false, internal_error = false;
+    bool timeout = false, stalled = false, internal_error = false;
     double recovery_total = 0, recovery_max = 0;
     while (remaining) {
-        if (!timeout) {
+        if (!timeout && !stalled) {
             for (int i = 0; i < c.jobs; ++i) {
                 if (jobs[i].started || jobs[i].reaped) continue;
                 if (sem_trywait(&slots)) {
@@ -295,7 +295,17 @@ int main(int argc, char **argv) {
                 if (sem_post(jobs[i].gate)) kill(jobs[i].pid, SIGKILL);
             }
         }
-        if (!timeout && (now_ms() - start >= c.timeout_ms || internal_error)) {
+        /* A proven empty pool is different from a slow machine hitting a deadline. */
+        if (!timeout && !stalled && active == 0 && remaining > 0) {
+            int count;
+            if (sem_getvalue(&slots, &count)) internal_error = true;
+            else if (count == 0) {
+                stalled = true;
+                trace(tf, start, "resource-stalled", -1, 0);
+                for (int i = 0; i < c.jobs; ++i) if (!jobs[i].reaped) kill(jobs[i].pid, SIGKILL);
+            }
+        }
+        if (!timeout && !stalled && (now_ms() - start >= c.timeout_ms || internal_error)) {
             timeout = true;
             trace(tf, start, "deadline", -1, 0);
             for (int i = 0; i < c.jobs; ++i) if (!jobs[i].reaped) kill(jobs[i].pid, SIGKILL);
@@ -315,11 +325,11 @@ int main(int argc, char **argv) {
         if (event.kind == CHECKPOINT) {
             const char *phase = event.value == ACQUIRE ? "after-acquire" : "before-release";
             trace(tf, start, phase, event.job, job->pid);
-            if (!timeout && event.job < c.victims && !strcmp(c.fault, phase)) {
+            if (!timeout && !stalled && event.job < c.victims && !strcmp(c.fault, phase)) {
                 if (kill(job->pid, SIGKILL)) { internal_error = true; continue; }
                 job->killed_at = now_ms(); ++injected;
                 trace(tf, start, "fault-injected", event.job, job->pid);
-            } else if (!timeout && sem_post(job->gate)) {
+            } else if (!timeout && !stalled && sem_post(job->gate)) {
                 kill(job->pid, SIGKILL);
             }
         } else if (event.kind == EXIT_EVENT) {
@@ -333,7 +343,7 @@ int main(int argc, char **argv) {
             job->reaped = true; --remaining;
             bool success = WIFEXITED(status) && WEXITSTATUS(status) == 0;
             if (success) ++completed;
-            else if (timeout && job->killed_at == 0) ++cancelled;
+            else if ((timeout || stalled) && job->killed_at == 0) ++cancelled;
             else if (job->killed_at == 0) ++unexpected;
             trace(tf, start, success ? "completed" : "terminated", event.job, job->pid);
             if (job->held) {
@@ -373,7 +383,7 @@ int main(int argc, char **argv) {
     if (sem_getvalue(&slots, &available)) internal_error = true;
     bool capacity_ok = max_active <= c.slots && active == 0 && available + leaked == c.slots;
     bool restored = available == c.slots;
-    bool progress = !timeout && completed + injected == c.jobs && unexpected == 0;
+    bool progress = !timeout && !stalled && completed + injected == c.jobs && unexpected == 0;
     bool passed = !internal_error && capacity_ok && restored && progress && injected == c.victims;
     double wall = now_ms() - start;
     struct rusage usage_data;
@@ -388,13 +398,13 @@ int main(int argc, char **argv) {
         "  \"fault\": \"%s\",\n  \"jobs\": %d,\n  \"slots\": %d,\n  \"requested_victims\": %d,\n"
         "  \"completed\": %d,\n  \"faults_injected\": %d,\n  \"reclaimed\": %d,\n"
         "  \"leaked\": %d,\n  \"cancelled\": %d,\n  \"unexpected_worker_errors\": %d,\n"
-        "  \"max_active\": %d,\n  \"available_final\": %d,\n  \"timed_out\": %s,\n"
+        "  \"max_active\": %d,\n  \"available_final\": %d,\n  \"timed_out\": %s,\n  \"resource_stalled\": %s,\n"
         "  \"capacity_accounting_ok\": %s,\n  \"resources_restored\": %s,\n"
         "  \"progress_ok\": %s,\n  \"passed\": %s,\n  \"internal_error\": %s,\n"
         "  \"wall_ms\": %.3f,\n  \"supervisor_cpu_ms\": %.3f,\n  \"reaper_checks\": %d,\n"
         "  \"mean_recovery_ms\": %.3f,\n  \"max_recovery_ms\": %.3f\n}\n",
         c.policy, c.monitor, c.fault, c.jobs, c.slots, c.victims, completed, injected, reclaimed,
-        leaked, cancelled, unexpected, max_active, available, timeout ? "true" : "false",
+        leaked, cancelled, unexpected, max_active, available, timeout ? "true" : "false", stalled ? "true" : "false",
         capacity_ok ? "true" : "false", restored ? "true" : "false", progress ? "true" : "false",
         passed ? "true" : "false", internal_error ? "true" : "false", wall, cpu,
         atomic_load(&reaper.checks), injected ? recovery_total / injected : 0.0, recovery_max);

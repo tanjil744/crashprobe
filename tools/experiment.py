@@ -17,7 +17,7 @@ BINARY = ROOT / "build" / "crashprobe"
 def run_case(folder: Path, name: str, *, policy: str = "recover",
              monitor: str = "event", fault: str = "after-acquire",
              victims: int = 2, jobs: int = 6, slots: int = 2,
-             timeout: int = 1200, poll_ms: int = 50) -> dict:
+             timeout: int = 5000, poll_ms: int = 50) -> dict:
     case_dir = folder / name
     case_dir.mkdir(parents=True, exist_ok=False)
     report = case_dir / "result.json"
@@ -72,14 +72,14 @@ const cases=%%DATA%%;
 const extra=%%EXTRA%%;
 const el=id=>document.getElementById(id);
 el('extra').textContent=extra;el('extra').hidden=!extra;
-const labels={'fault-injected':'Injected SIGKILL','permit-lost':'Processing slot leaked','reclaimed':'Processing slot reclaimed','granted':'Slot assigned','released':'Slot released','deadline':'Deadline reached; remaining children cancelled','after-acquire':'Checkpoint: after acquisition','before-release':'Checkpoint: before release','created':'Worker process created','completed':'Job completed and verified','terminated':'Worker process terminated'};
+const labels={'fault-injected':'Injected SIGKILL','permit-lost':'Processing slot leaked','reclaimed':'Processing slot reclaimed','granted':'Slot assigned','released':'Slot released','deadline':'Deadline reached; remaining children cancelled','resource-stalled':'Pool exhausted with no active owner; pending jobs cancelled','after-acquire':'Checkpoint: after acquisition','before-release':'Checkpoint: before release','created':'Worker process created','completed':'Job completed and verified','terminated':'Worker process terminated'};
 function select(index){const c=cases[index];document.querySelectorAll('#cases button').forEach((b,i)=>b.classList.toggle('active',i===index));
 el('status').innerHTML=`<span class="badge ${c.passed?'':'fail'}">${c.passed?'CHECKS PASSED':'FAILURE FOUND'}</span> <small>${c.policy} policy · ${c.monitor} monitor · ${c.fault}</small>`;
-el('explanation').textContent=c.timed_out?`${c.leaked} processing slot(s) were lost. The run exceeded its deadline; ${c.cancelled} remaining job(s) were cancelled.`:c.leaked?`Surviving jobs completed, but ${c.leaked} processing slot(s) were never returned. Progress alone did not prove recovery was correct.`:`${c.faults_injected} worker(s) were deliberately terminated. ${c.completed} surviving jobs completed, and all ${c.slots} processing slots returned to the pool.`;
+el('explanation').textContent=c.resource_stalled?`All ${c.slots} processing slots were lost and no active worker could return one. ${c.cancelled} pending job(s) were cancelled after detecting the stall.`:c.timed_out?`The run exceeded its deadline; ${c.cancelled} remaining job(s) were cancelled. A timeout alone does not establish resource exhaustion.`:c.leaked?`Surviving jobs completed, but ${c.leaked} processing slot(s) were never returned. Progress alone did not prove recovery was correct.`:`${c.faults_injected} worker(s) were deliberately terminated. ${c.completed} surviving jobs completed, and all ${c.slots} processing slots returned to the pool.`;
 el('cards').innerHTML=[['Completed jobs',c.completed],['Injected failures',c.faults_injected],['Reclaimed slots',c.reclaimed],['Lost slots',c.leaked]].map(([k,v])=>`<div class="card"><small>${k}</small><b>${v}</b></div>`).join('');
-const rows=[['Capacity accounting',c.capacity_accounting_ok?'Pass':'Fail'],['All slots restored',c.resources_restored?'Pass':'Fail'],['Surviving jobs made progress',c.progress_ok?'Pass':'Fail'],['Unexpected worker errors',c.unexpected_worker_errors],['Final available slots',`${c.available_final} / ${c.slots}`],['Wall time',`${c.wall_ms.toFixed(3)} ms`],['Supervisor CPU time',`${c.supervisor_cpu_ms.toFixed(3)} ms`],['Exit-monitor system calls',c.reaper_checks],['Mean injected-fault recovery',`${c.mean_recovery_ms.toFixed(3)} ms`]];
+const rows=[['Capacity accounting',c.capacity_accounting_ok?'Pass':'Fail'],['All slots restored',c.resources_restored?'Pass':'Fail'],['Surviving jobs made progress',c.progress_ok?'Pass':'Fail'],['Resource stall detected',c.resource_stalled?'Yes':'No'],['Deadline exceeded',c.timed_out?'Yes':'No'],['Unexpected worker errors',c.unexpected_worker_errors],['Final available slots',`${c.available_final} / ${c.slots}`],['Wall time',`${c.wall_ms.toFixed(3)} ms`],['Supervisor CPU time',`${c.supervisor_cpu_ms.toFixed(3)} ms`],['Exit-monitor system calls',c.reaper_checks],['Mean injected-fault recovery',`${c.mean_recovery_ms.toFixed(3)} ms`]];
 el('measurements').innerHTML=rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('');
-el('timeline').innerHTML=c.trace.map(e=>`<div class="event"><span class="time">${e.ms.toFixed(1)} ms</span><span>${e.job<0?'system':`worker ${e.job}`}</span><span class="${['fault-injected','permit-lost','deadline'].includes(e.event)?'bad':e.event==='reclaimed'?'good':''}">${labels[e.event]||e.event}</span></div>`).join('');}
+el('timeline').innerHTML=c.trace.map(e=>`<div class="event"><span class="time">${e.ms.toFixed(1)} ms</span><span>${e.job<0?'system':`worker ${e.job}`}</span><span class="${['fault-injected','permit-lost','deadline','resource-stalled'].includes(e.event)?'bad':e.event==='reclaimed'?'good':''}">${labels[e.event]||e.event}</span></div>`).join('');}
 cases.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.name;b.onclick=()=>select(i);const s=document.createElement('span');s.textContent=`${c.passed?'PASS':'FAIL'} · ${c.wall_ms.toFixed(1)} ms`;b.appendChild(s);el('cases').appendChild(b)});select(0);
 </script></body></html>'''
 
@@ -97,7 +97,7 @@ def write_report(folder: Path, cases: list[dict], extra: str = "") -> None:
 
 def demo(folder: Path) -> bool:
     cases = [run_case(folder, "01-healthy", fault="none"),
-             run_case(folder, "02-naive-crash", policy="naive", timeout=500),
+             run_case(folder, "02-naive-crash", policy="naive"),
              run_case(folder, "03-recovered-crash"),
              run_case(folder, "04-recovered-late-crash", fault="before-release")]
     write_report(folder, cases)
@@ -110,8 +110,8 @@ def scan(folder: Path) -> bool:
         for victims in (1, 2):
             for policy in ("naive", "recover"):
                 cases.append(run_case(folder, f"{phase}-{victims}-victims-{policy}",
-                                      policy=policy, fault=phase, victims=victims, timeout=500))
-    failing = [c for c in cases if c["policy"] == "naive" and not c["progress_ok"]]
+                                      policy=policy, fault=phase, victims=victims))
+    failing = [c for c in cases if c["policy"] == "naive" and c["resource_stalled"]]
     smallest = min((c["requested_victims"] for c in failing), default=None)
     text = (f"Bounded counterexample search: with 6 jobs and 2 slots, the smallest tested "
             f"number of worker terminations that stopped baseline progress was {smallest}. "
@@ -123,7 +123,7 @@ def scan(folder: Path) -> bool:
         "checkpoints_tested": ["after-acquire", "before-release"],
         "smallest_tested_victims_stopping_progress": smallest,
     }, indent=2), encoding="utf-8")
-    return smallest == 2 and all(c["passed"] == (c["policy"] == "recover") for c in cases)
+    return smallest == 2 and all(not c["timed_out"] and c["passed"] == (c["policy"] == "recover") for c in cases)
 
 
 def benchmark(folder: Path, repeats: int) -> bool:
