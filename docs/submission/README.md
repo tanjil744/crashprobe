@@ -1,15 +1,17 @@
 # CrashProbe submission
 
-**Author:** Md Tanjil Rahman
+**Md Tanjil Rahman**
 
-- [Technical report (PDF)](CrashProbe_Technical_Report.pdf): formatted submission copy.
-- [Technical report (Word)](CrashProbe_Technical_Report.docx): editable copy.
-- [Technical report (Markdown)](CrashProbe_Technical_Report.md): readable source text.
-- [Architecture diagram](architecture.png): the supplied detailed diagram, preserved at its original resolution. The report contains a compact architecture summary for print readability.
+Student ID 2121305042
+
+- [Technical report for submission (PDF)](CrashProbe_Technical_Report.pdf)
+- [Editable report (Word)](CrashProbe_Technical_Report.docx)
+- [Read the report on GitHub (Markdown)](CrashProbe_Technical_Report.md)
+- [Original architecture diagram](architecture.png), also included on page 2 of the Word and PDF reports
 - [GitHub profile](https://github.com/tanjil744).
 - [Project repository](https://github.com/tanjil744/crashprobe).
 
-The report covers five implementation challenges using Situation, Task, Action, and Result, then documents the measured evaluation, validation, limitations, and reproduction commands.
+I used the STAR format (Situation, Task, Action and Result) to explain five challenges I faced. The report also includes the results of my experiments and the commands for repeating them.
 
 ## Measurement evidence
 

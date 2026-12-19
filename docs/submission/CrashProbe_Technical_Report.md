@@ -1,130 +1,149 @@
 # CrashProbe Technical Report
 
-Crash injection and recovery in concurrent resource management
+*What happens to a processing slot when its worker crashes?*
 
-Author: Md Tanjil Rahman
+**Md Tanjil Rahman**  Student ID 2121305042
 
-[GitHub profile](https://github.com/tanjil744)
+GitHub profile [https://github.com/tanjil744](https://github.com/tanjil744)
 
-[Project repository](https://github.com/tanjil744/crashprobe)
+Project repository [https://github.com/tanjil744/crashprobe](https://github.com/tanjil744/crashprobe)
 
-## 1. Project overview
+## Why I built CrashProbe
 
-CrashProbe investigates what happens when a worker process disappears while holding a processing slot. A slot is an application-level permission to work. If the application forgets to return it, later jobs can remain blocked even though no worker is using that slot. The project demonstrates this failure and compares it with supervisor-managed recovery.
+I built CrashProbe to see what happens to the jobs waiting in line when a worker crashes. In one experiment, I started 12 jobs and allowed two to work at a time. I then stopped one worker as soon as it got a slot. The other 11 jobs finished, whether I turned recovery on or off.
 
-The implementation uses native Linux processes, POSIX threads, semaphores, pipes, and file operations. The worker workload generates a deterministic 32 KiB file, writes it, calls fsync, reads it back, and verifies its bytes. All workload data is generated locally; no external dataset is needed. The browser control panel launches the real engine and displays its recorded events.
+The difference showed up when I counted the free slots. With recovery off, all 11 jobs had gone through the one remaining slot. The program had lost half its capacity. If I had checked only how many jobs finished, I would have missed the problem.
 
-## 2. Architecture and operating-system concepts
+### What changed when I stopped a second worker
 
-| Layer | Implementation and responsibility |
-| --- | --- |
-| Control panel | web/app.js and tools/server.py accept validated settings, display progress and results, stop runs, and preserve history. |
-| Experiment orchestration | tools/experiment.py launches native cases. tools/lab.py builds repeated plans, summarizes measurements, and exports evidence. |
-| Native engine | src/crashprobe.c creates workers and threads. A supervisor owns the allocation ledger; an exit-monitor thread reports child termination. |
-| Recorded evidence | JSON results, JSONL event traces, CSV summaries, offline reports, and charts support inspection and comparison. |
+| Workers stopped | Recovery | Jobs completed | Free slots at the end |
+| ---: | --- | ---: | ---: |
+| 1 | Off | 11 | 1 of 2 |
+| 1 | On | 11 | 2 of 2 |
+| 2 | Off | 0 | 0 of 2 |
+| 2 | On | 10 | 2 of 2 |
 
-The execution path is control panel, local server, experiment runner, native supervisor, and worker. Events and final results travel back through the reporting layer. The accompanying architecture.png diagram shows these same layers in greater detail.
+Each row shows the outcome I recorded in all ten repetitions of that setup. I stopped the selected workers just after they received their slots. With both slots gone, the ten waiting jobs had no way to start.
 
-| Required concept | Concrete use |
-| --- | --- |
-| System calls | fork, pipe, mmap, poll, kill, waitid, waitpid, open, read, write, fsync, lseek, and close provide process, IPC, and file operations. |
-| Threads | A supervisor monitoring pthread observes exits; each worker creates a pthread to perform the workload. |
-| Wait and signal | sem_wait blocks at gates; sem_post grants work and advances checkpoint handshakes. The broker also tracks available permits with a semaphore. |
-| Optimization | Blocking exit notification is compared with periodic nonblocking checks under the same recovery policy and workload. |
+### How I set up the experiment
 
-POSIX semaphore and pthread functions are library APIs. The separate process, IPC, and file operations provide explicit system-call usage.
+I used a slot to represent permission to work. With two slots, at most two workers can run their file tasks at once. The limit belongs to my program and is independent of how many CPU cores the computer has.
 
-## 3. Challenges and responses using STAR
+The supervisor calls `fork` to create a Linux process for each job. Inside that process, a POSIX thread writes a 32 KiB file, calls `fsync`, reads the file back and checks every byte. I used a predictable pattern so I could verify each file without collecting a dataset.
 
-### 3.1 Recovering processing slots after a worker crash
+I used shared memory and POSIX semaphores to control when workers could proceed. Workers sent messages back through a pipe. That let me stop a worker at a specific step, even when Linux scheduled the processes in a different order on the next run.
 
-**Situation:** A worker terminated by SIGKILL cannot execute its normal cleanup. In the deliberately naive baseline, an assigned permit is therefore lost. Losing every permit stops the remaining jobs.
+## How a run moves through CrashProbe
 
-**Task:** The naive baseline did not reclaim permits after abnormal exits. I needed to add recovery that restored capacity without assigning more slots than the configured limit.
+![CrashProbe architecture showing the control panel, experiment runner, native engine and recorded results](architecture.png)
 
-**Action:** I placed the ownership ledger in the surviving supervisor and made it the only writer. Semaphore gates and pipe messages establish known crash checkpoints after acquisition and before release. The supervisor confirms process termination, checks ownership, and returns the permit under the recovery policy. Both policies use the same workload and checkpoints.
+*Figure 1. CrashProbe system architecture. Diagram from GitDiagram.*
 
-**Result:** In the 12-job, two-slot, two-crash acquisition condition, all ten recovery repetitions completed ten surviving jobs, reclaimed two permits, and lost none. The matching naive condition completed no jobs and lost both permits in all ten repetitions. Recovery restores capacity for surviving work; it does not restart killed jobs.
+### Interactive panel
 
-### 3.2 Separating a resource stall from a slow execution
+I choose the jobs, slots and crashes in the browser. The local Python server checks those settings and saves the run in History.
 
-**Situation:** A deadline can expire because of slow storage or scheduling. A timeout alone does not show that processing permits have been exhausted. Also, surviving jobs can finish even when one permit is permanently lost.
+### Experiment runner
 
-**Task:** I needed to replace the earlier timeout-based failure diagnosis with checks that distinguished lost capacity, exhausted capacity, and a safety deadline.
+For a comparison, I run the same setup twice, once with recovery off and once with it on. The Python runner starts the C program for each case.
 
-**Action:** I added a separate resource-stall state: pending work remains, no permits are available, and no active owner can return one. Deadline expiry remains a separate outcome. Final checks independently assess capacity accounting, full restoration, surviving-job progress, actual fault count, and unexpected worker errors.
+### Native engine
 
-**Result:** The evaluation recorded 20 confirmed stalls and no deadlines. Ten additional naive runs finished their surviving jobs but correctly failed because one permit remained lost. Automated tests separately exercise a true stall and deadline expiry, preventing one condition from being reported as the other.
+The supervisor records which worker holds each slot. A separate thread watches for exits and sends a message through a pipe. The supervisor can then return the slot to the pool.
 
-### 3.3 Measuring the monitoring optimization fairly
+### Recorded results
 
-**Situation:** Periodic exit checks can delay reclamation and make unnecessary monitoring calls. A single fast run would provide weak evidence about the alternative.
+The event log shows when a worker got a slot and what happened after it exited. I use the run report to check the final counts and the suite results to compare timings. The dashboard reads these same records.
 
-**Task:** The polling variant periodically checked for exits. I needed to compare it with blocking exit notification while preserving the broker, workload, recovery policy, and crash location.
+## Challenges I faced (STAR)
 
-**Action:** I implemented blocking waitid monitoring and polling through waitid with WNOHANG. The suite tests polling intervals of 10, 50, and 100 ms, repeats every condition ten times, and reverses condition order in alternate repetition blocks. It records recovery delay, wall time, supervisor CPU time, and monitor-call counts, then summarizes medians and observed ranges.
+### 1. Returning a slot after a crash
 
-**Result:** The event-driven condition had a median per-run mean recovery delay of 2.540 ms, compared with 49.499 ms for 50 ms polling. Median waitid-call counts were 12 and 54 respectively. These measurements support faster reclamation in this local experiment; they do not establish a universal production speedup.
+**Situation** I used `SIGKILL` to stop a worker while it held a slot. The worker couldn’t run any cleanup code. In my baseline, the supervisor returned slots only when jobs finished normally.
 
-### 3.4 Reading live evidence reliably on WSL
+**Task** I wanted the next job to use the slot safely. Returning it too early could let two workers use the same slot. Waiting for the stopped worker to return it would leave the slot unavailable.
 
-**Situation:** A live reader can observe a trace while its final JSONL record is incomplete. On the mounted Windows filesystem, transient reads could also raise ENODATA while the native writer appended events.
+**Action** I kept the ownership record in the supervisor. It records each assignment before waking the worker with `sem_post`. The worker calls `sem_wait` at two checkpoints, just after getting a slot and just before giving it up. I used those pauses to control when a crash happened. With recovery on, the supervisor confirms the exit with `waitpid`, checks ownership and returns the slot once.
 
-**Task:** I was reading a trace while the engine appended records. I needed the dashboard to remain responsive during writing while keeping completed evidence strict and trustworthy.
+**Result** With recovery on, all ten remaining jobs finished in the 12-job test. Both slots were free at the end. CrashProbe recovered the slots without restarting either of the two interrupted jobs.
 
-**Action:** I separated live observation from final parsing. A live refresh can skip a transient read failure and consume only complete newline-terminated records. Final reading retries recognized transient errors with bounded delays and raises an error if the trace remains unreadable or ends with an unfinished record.
+### 2. Telling a slow run from a stalled one
 
-**Result:** The trace-reader test covers ENODATA, later successful reads, partial live records, and rejection of incomplete final evidence. Dashboard observation can tolerate a missed refresh without silently accepting a damaged completed trace. CSV, JSON, offline reports, and evidence downloads remain available for review.
+**Situation** My first version relied on a time limit. Slow file operations and a complete loss of slots could both leave jobs waiting when the time ran out.
 
-### 3.5 Making the experiment interface understandable
+**Task** I needed a way to tell whether any worker could still free a slot. A longer timeout would only postpone the decision.
 
-**Situation:** The initial interface used small text, exposed too many settings at once, and made it difficult to understand the outcome. Progress and cancellation also needed to remain accessible across views.
+**Action** I made the supervisor report a stall only when jobs were still waiting, no slots were free and no worker held a slot it could return. I tested the deadline separately by allowing 50 ms for a run and setting the monitor to check for exits once every 1,000 ms.
 
-**Task:** The existing panel exposed configuration and raw results. I needed to make a demonstration easy to configure and explain while retaining access to detailed experiment controls.
+**Result** The short test triggered a timeout without reporting a stall. In the 210 experimental runs, I recorded 20 stalls and no timeouts. In ten other runs, every surviving job finished, but the missing slot still caused the recovery check to fail.
 
-**Action:** I added no-crash, one-crash, and two-crash presets; moved specialist controls into Advanced settings; increased base text to 18 px and enlarged buttons; and added plain-language outcome explanations. Recovery-on/off cards show the policy comparison. Shared progress and Stop controls remain visible in experiment, charts, and history views. Course and university labels were removed from the interface and new report templates.
+One case made the distinction especially clear. I asked CrashProbe to stop three workers with recovery off. It could only stop two at the checkpoint. Once both slots were gone, the third worker could never reach it. I kept separate counts for the crashes I requested and the ones that actually happened.
 
-**Result:** Browser checks confirmed that presets populate the settings and that a six-job, two-crash comparison shows four completed survivors and two available slots with recovery. HTTP integration tests verify that comparisons execute the native engine, preserve history, export evidence, and cancel their own worker groups.
+## Monitoring, file reads and the interface
 
-## 4. Evaluation results and provenance
+### 3. Reducing the wait for a freed slot
 
-The saved evaluation contains 21 fixed conditions with ten repetitions each: demand (3), concurrency (4), failure count and policy (8), crash checkpoint (2), and exit monitoring (4). Conditions execute sequentially in interleaved repetition blocks. Each worker uses a fixed 32 KiB generated payload.
+**Situation** When a worker exited between checks, its slot could sit unused until the next poll.
 
-| Outcome category | Runs |
-| --- | --- |
-| Recovery-policy runs that passed all checks | 170 |
-| Healthy naive-policy runs that passed | 10 |
-| Expected naive-policy failures with injected crashes | 30 |
-| Total runs matching their expected outcome | 210 / 210 |
-| Unexpected outcomes | 0 |
+**Task** I wanted to compare monitors with the same jobs, crash point and recovery policy.
 
-An expected baseline failure is evidence that the deliberately faulty policy exposed its known problem. It is not a successful recovery. Of the 30 baseline failures, ten lost one permit while finishing surviving jobs, and twenty exhausted both permits.
+**Action** I compared a thread that waits in `waitid` for a child to exit with one that polls using `WNOHANG` every 10, 50 or 100 ms. I timed each slot’s return from the moment I sent the kill signal.
 
-| Exit monitor | Recovery delay (ms) | Observed range (ms) | Monitor calls |
-| --- | --- | --- | --- |
-| Blocking event | 2.540 | 1.589-6.836 | 12 |
-| Polling, 10 ms | 8.962 | 7.401-11.643 | 93 |
-| Polling, 50 ms | 49.499 | 47.650-58.402 | 54 |
-| Polling, 100 ms | 99.066 | 93.478-102.696 | 54 |
+**Result** With 50 ms polling, the median delay was 49.499 ms. With blocking waits it was 2.540 ms. The median number of calls to `waitid` fell from 54 to 12. On this machine, the blocking monitor returned slots sooner while making fewer calls.
 
-Recovery-delay values are medians of ten per-run mean kill-to-reclaim delays; ranges are the smallest and largest of those per-run means. Monitor-call values are medians of waitid-call counts, not counts of all system calls. The observed ranges are not confidence intervals.
+### 4. Reading a log while the engine was writing it
 
-Measurement provenance: clean source revision d521f45; Linux 6.18.58.1 under WSL2, x86-64, glibc 2.43; Python 3.14.4. The analysis was generated at 2026-12-19 17:26:47 UTC. The subsequent interface revision is d6fe261. The 210-run measurements belong to the earlier recorded revision; full revision identifiers are preserved in the evidence files.
+**Situation** On Windows Subsystem for Linux (WSL), the dashboard sometimes caught the last line halfway through a write. The mounted Windows drive could also return a temporary `ENODATA` error.
 
-## 5. Validation and limits
+**Task** I could skip a live refresh, but I needed the reader to flag an unfinished line in the final log.
 
-The project has 16 automated test methods covering healthy runs, both recovery checkpoints and monitors, permit accounting, repeated reclamation, deadline classification, argument validation, and independent byte checks of completed files. The control-panel tests cover actual native execution, request validation, evidence exports, history, cancellation, and trace reading. The latest implementation checks passed all 16 tests; the readability changes were also inspected in the browser.
+**Action** During a run, the reader displays complete lines and skips a refresh if a temporary read fails. After the run, it retries temporary errors up to four times and rejects an unfinished last line.
 
-The supervisor must remain alive, and the workers must use the project's checkpoint protocol. Testing covers two predefined crash locations, not arbitrary instruction interleavings. A processing slot is not a physical CPU core or a quantity of RAM. Killed jobs are not resumed. Although the workload calls fsync, the project does not guarantee file-system crash consistency or recovery after host power loss. Startup, IPC, tracing, filesystem caching, WSL, and dashboard activity can affect timing. Supervisor CPU measurements exclude worker CPU.
+**Result** In the test, the reader recovered from a temporary error and flagged a partial final line that the live display had skipped.
 
-The project combines established mechanisms into a controlled teaching and evaluation tool. Its contribution is an inspectable comparison with reproducible failures and measured recovery, rather than a claim of a new operating-system primitive.
+### 5. Making the comparison easier to read
 
-## 6. Reproduction and evidence
+**Situation** I found the original text too small. With so many settings on screen, it was hard to spot the result of a crash.
 
-On Linux or Ubuntu under WSL, run make, then make test. Start the panel with make serve and open http://localhost:18925. For a fresh 210-run evaluation, run python3 tools/lab.py suite --repeats 10. New measurements can vary from the values in this report.
+**Task** I wanted to show what happened to waiting jobs without opening the event log.
 
-The submission evidence folder contains unchanged copies of analysis.json, results.csv, and summary.csv from runs/full-evaluation. The JSON records the source revision and environment; the CSV files preserve individual measurements and condition summaries. Full original traces and payload files remain in the local run directory and can be regenerated.
+**Action** I added presets for zero, one and two crashes and moved extra controls into Advanced settings. I increased the text size to 18 px and made the buttons larger. Progress and Stop stay visible across tabs.
 
-Implementation evidence: src/crashprobe.c, tools/experiment.py, tools/lab.py, tests/test_engine.py, and tests/test_lab.py in the linked repository.
+**Result** I checked the two-crash preset in the browser with six jobs and two slots. With recovery off, the result card showed zero completed jobs. With recovery on, four jobs finished and both slots came back.
 
-GitHub access: the repository is private. A reviewer needs repository access to inspect the source through these links.
+## What the experiments showed
+
+I ran 21 setups ten times each, changing the job count, slot count, number of crashes, crash point or exit monitor. I ran one case at a time and reversed the order every other round. All 210 outcomes matched my expectations, including 30 failures in the deliberately faulty baseline.
+
+| Recovery setting | What happened | Runs |
+| --- | --- | ---: |
+| On | All checks passed, including runs without crashes | 170 |
+| Off | No crashes occurred and all checks passed | 10 |
+| Off | One slot was lost, but the remaining jobs finished | 10 |
+| Off | Both slots were lost and the waiting jobs stalled | 20 |
+
+### How quickly the supervisor returned a slot
+
+I used 12 jobs, two slots and two crashes for each monitor. I averaged the two recovery times in each run, then took the median of the ten averages. The range gives the lowest and highest averages I observed. The final column counts calls to `waitid` only.
+
+| Exit monitor | Median delay (ms) | Range (ms) | Median calls |
+| --- | ---: | ---: | ---: |
+| Blocking wait | 2.540 | 1.589 to 6.836 | 12 |
+| Poll every 10 ms | 8.962 | 7.401 to 11.643 | 93 |
+| Poll every 50 ms | 49.499 | 47.650 to 58.402 | 54 |
+| Poll every 100 ms | 99.066 | 93.478 to 102.696 | 54 |
+
+### What I could verify
+
+All 16 automated tests passed. The file checks showed why the crash point mattered. A worker stopped just before releasing its slot had already written a file. One stopped just after getting a slot had written nothing. Counting files alone would have given me two different answers for the same number of crashes. I used the exit status to count completed jobs and checked their file contents in the engine tests.
+
+My results cover two crash points and assume the supervisor stays alive. I didn’t test power loss or a supervisor crash. Storage, scheduling, tracing and dashboard activity can affect the timings on another machine.
+
+### Repeating the experiment
+
+I used Linux under WSL2 and Python 3.14.4 at revision `d521f45`. The interface update followed at `d6fe261`. The evidence folder contains the run data, summaries and environment details. To repeat the tests and the full experiment from the project directory, run these commands in order.
+
+```sh
+make test
+python3 tools/lab.py suite --repeats 10
+```
