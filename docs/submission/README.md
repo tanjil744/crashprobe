@@ -11,7 +11,7 @@ Student ID 2121305042
 - [GitHub profile](https://github.com/tanjil744).
 - [Project repository](https://github.com/tanjil744/crashprobe).
 
-I used the STAR format (Situation, Task, Action and Result) to explain five challenges I faced. The report also includes the results of my experiments and the commands for repeating them.
+I describe five challenges I faced, what I did about each one and how I checked the results. The report also includes the commands for repeating my experiments.
 
 ## Measurement evidence
 

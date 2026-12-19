@@ -55,7 +55,7 @@ The supervisor records which worker holds each slot. A separate thread watches f
 
 The event log shows when a worker got a slot and what happened after it exited. I use the run report to check the final counts and the suite results to compare timings. The dashboard reads these same records.
 
-## Challenges I faced (STAR)
+## Challenges I faced
 
 ### 1. Returning a slot after a crash
 
