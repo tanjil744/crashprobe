@@ -20,15 +20,17 @@
 - Polling and blocking process-exit monitors.
 - Reproducible CLI experiments, JSON evidence, offline report, and CI.
 
-## Next milestones
+## Implemented extension: control panel and broader evaluation
 
-1. Broaden failure positions while preserving explicit ownership guarantees.
-2. Add controlled task durations and workload sizes; compare under low and high contention.
-3. Add a live experiment control panel backed by the same native engine.
-4. Expand bounded test reduction and explain exactly which dimensions were searched.
-5. Produce the course report, benchmark figures, and a demonstration script from recorded results.
+1. Local dashboard launches the same C engine with validated settings.
+2. Policy comparison, recorded event feed, permit-pool reconstruction, cancellation, history, and evidence downloads.
+3. Five experiment families: demand, concurrency, failure count, crash checkpoint, and exit monitoring.
+4. Interleaved repeated runs; median/min/max summaries; per-run CSV and JSON; PNG/SVG figures.
+5. Documentation for scope, reproducibility, and the faculty demonstration.
 
-These are planned extensions, not claims about the current implementation. Supervisor crash recovery and arbitrary application instrumentation would require separate designs.
+## Remaining course-submission work
+
+Prepare the final course report and presentation using verified measurements. Further technical extensions could add payload-size variation, additional checkpoints, and broader bounded test reduction. Supervisor crash recovery and arbitrary application instrumentation would require separate designs.
 
 ## Demonstration story
 

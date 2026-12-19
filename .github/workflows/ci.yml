@@ -14,10 +14,14 @@ jobs:
         run: make
       - name: Native integration tests
         run: make test
+      - name: Install figure exporter
+        run: python3 -m pip install -r requirements-plots.txt
       - name: Demonstration and bounded search
         run: |
           python3 tools/experiment.py demo
           python3 tools/experiment.py scan
+      - name: Broader experiment matrix and figures
+        run: python3 tools/lab.py suite --repeats 1
       - name: Preserve experiment evidence
         if: always()
         uses: actions/upload-artifact@v4

@@ -4,20 +4,59 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import errno
 import html
 import json
+import os
 from pathlib import Path
+import signal
 import statistics
 import subprocess
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 BINARY = ROOT / "build" / "crashprobe"
 
 
+class ExperimentCancelled(Exception):
+    """An experiment was stopped by its local operator."""
+
+
+def read_trace(path: Path, *, live=False) -> list[dict] | None:
+    # WSL's mounted Windows filesystem can return ENODATA while a writer appends.
+    # A live observer skips that refresh; completed evidence must still be read.
+    text = None
+    for attempt in range(5):
+        try:
+            text = path.read_text(encoding="utf-8")
+            break
+        except FileNotFoundError:
+            if live:
+                return None
+            raise
+        except OSError as error:
+            if error.errno not in (errno.ENODATA, errno.EAGAIN, errno.EINTR):
+                raise
+            if live:
+                return None
+            if attempt == 4:
+                raise
+            time.sleep(0.01 * (attempt + 1))
+    records = []
+    for line in text.splitlines(keepends=True):
+        # A concurrent reader may catch the last record before its newline.
+        if line.endswith("\n"):
+            records.append(json.loads(line))
+        elif not live:
+            raise RuntimeError("Completed trace contains an unfinished record")
+    return records
+
+
 def run_case(folder: Path, name: str, *, policy: str = "recover",
              monitor: str = "event", fault: str = "after-acquire",
              victims: int = 2, jobs: int = 6, slots: int = 2,
-             timeout: int = 5000, poll_ms: int = 50) -> dict:
+             timeout: int = 5000, poll_ms: int = 50,
+             on_progress=None, cancel=None) -> dict:
     case_dir = folder / name
     case_dir.mkdir(parents=True, exist_ok=False)
     report = case_dir / "result.json"
@@ -26,16 +65,46 @@ def run_case(folder: Path, name: str, *, policy: str = "recover",
                "--slots", str(slots), "--timeout-ms", str(timeout),
                "--poll-ms", str(poll_ms), "--output-dir", str(case_dir),
                "--report", str(report)]
-    result = subprocess.run(command, capture_output=True, text=True, timeout=20)
-    print(result.stdout.strip(), flush=True)
-    (case_dir / "stdout.txt").write_text(result.stdout, encoding="utf-8")
-    if result.returncode not in (0, 2) or not report.exists():
-        raise RuntimeError(f"Engine error ({result.returncode}): {result.stderr}")
+    if cancel is not None and cancel.is_set():
+        raise ExperimentCancelled()
+    process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                               text=True, start_new_session=True)
+    try:
+        deadline = time.monotonic() + timeout / 1000 + 10
+        while True:
+            if cancel is not None and cancel.is_set():
+                raise ExperimentCancelled()
+            if time.monotonic() > deadline:
+                raise RuntimeError("Engine exceeded its supervision deadline")
+            if on_progress is not None:
+                trace = read_trace(case_dir / "trace.jsonl", live=True)
+                if trace is not None:
+                    on_progress({"name": name, "pid": process.pid, "trace": trace})
+            try:
+                stdout, stderr = process.communicate(timeout=0.1)
+                break
+            except subprocess.TimeoutExpired:
+                pass
+    except BaseException:
+        # The child is a session leader. Only this experiment's process group is killed.
+        # Do not reap it until after killpg, so its PID/group cannot be reused here.
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        process.communicate()
+        raise
+    print(stdout.strip(), flush=True)
+    (case_dir / "stdout.txt").write_text(stdout, encoding="utf-8")
+    (case_dir / "stderr.txt").write_text(stderr, encoding="utf-8")
+    if process.returncode not in (0, 2) or not report.exists():
+        raise RuntimeError(f"Engine error ({process.returncode}): {stderr}")
     data = json.loads(report.read_text(encoding="utf-8"))
     data["name"] = name
     data["command"] = command
-    data["trace"] = [json.loads(line) for line in
-                     (case_dir / "trace.jsonl").read_text(encoding="utf-8").splitlines()]
+    data["trace"] = read_trace(case_dir / "trace.jsonl")
+    if on_progress is not None:
+        on_progress(data)
     return data
 
 

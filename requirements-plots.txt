@@ -1,0 +1,3 @@
+# Optional: the engine, control panel, CSV, and JSON exports use the standard library.
+# Matplotlib enables the publication/export figures in the evidence bundle.
+matplotlib>=3.8,<4

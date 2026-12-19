@@ -11,28 +11,47 @@ It runs native Linux processes and POSIX threads, generates small files, deliber
 
 ## Current version
 
-This first prototype includes a native C engine, deterministic fault checkpoints, two resource-accounting policies, two process-exit monitors, integration tests, a bounded failure search, and a standalone HTML report. The report displays recorded executions; it is not a live OS scheduler visualizer.
+CrashProbe includes a native C engine, a local interactive control panel, deterministic fault checkpoints, two resource-accounting policies, two process-exit monitors, integration tests, a bounded failure search, and a broader repeated experiment suite. The dashboard follows recorded native-engine events and preserves completed runs for inspection. It does not inspect or animate the OS scheduler itself.
 
 The faulty policy demonstrates lost processing permits. The recovery policy keeps ownership records in a surviving supervisor and returns a worker's permit after confirming its termination. A deliberately failed baseline is an expected experimental result, not a successful recovery result.
 
 ## Run on Linux / Ubuntu
 
-Requirements: a C11 compiler, Make, Python 3.10 or newer, and POSIX threads/semaphores. Python uses only the standard library.
+Requirements: a C11 compiler, Make, Python 3.10 or newer, and POSIX threads/semaphores. The engine, server, interactive charts, CSV, and JSON exports use only the standard library. Matplotlib is optional for exported PNG/SVG figures; it is already installed in the development Ubuntu environment.
 
 ```sh
 make
 make test
 make demo
+make serve
 ```
 
-Open the generated `runs/demo-.../report.html` in a browser. It works offline and contains the experiment results and trace.
+Open **http://localhost:18925** for the control panel. `Ctrl+C` stops the server and cancels its active experiment. The server binds only to loopback and runs one experiment plan at a time.
+
+The generated `runs/demo-.../report.html` also works offline and contains the experiment results and trace.
 
 On Windows, run these commands inside Ubuntu through WSL. For this checkout:
 
 ```sh
 cd /mnt/c/Users/ASUS/Documents/Codex/2026-12-19/i-don-t/outputs/crashprobe
-make demo
+make serve
 ```
+
+Keep that Ubuntu terminal open and visit **http://localhost:18925** in your Windows browser. To use another port: `python3 tools/server.py --port 18926`.
+
+If exported figures are unavailable, install Matplotlib through your Linux package manager (`python3-matplotlib`) or into a virtual environment using `requirements-plots.txt`. The panel and data exports continue to work without it.
+
+## Interactive control panel
+
+- **Run experiment:** choose jobs, processing slots, victim count, checkpoint, policy, monitor, polling interval, and deadline.
+- **Compare both policies:** execute the same configuration with naive and recovery policies. The table distinguishes expected baseline failures from unexpected outcomes.
+- **Execution evidence:** inspect worker events and a permit pool reconstructed from those events. The browser refreshes about every 250 ms; short native executions can finish between refreshes. All recorded events remain inspectable.
+- **Analysis:** run a fixed 21-condition matrix with 1–20 repetitions per condition (10 by default). The individual configuration form does not change that matrix.
+- **Downloads:** per-run CSV, summary CSV, JSON, offline reports, PNG/SVG figures when Matplotlib is available, and a complete evidence ZIP. The ZIP omits generated worker payload files.
+- **History:** completed results remain available after a server restart. Interrupted tasks are labelled interrupted rather than resumed or treated as completed.
+- **Stop experiment:** terminates only the native process group created for that experiment. Cancellation is labelled separately from a fault-injection result.
+
+The server accepts validated parameters, not arbitrary commands or executables. Its mutation endpoints require a same-origin session token. It is a local teaching tool, not a server intended for deployment on a public network.
 
 ## Experiments
 
@@ -45,9 +64,14 @@ python3 tools/experiment.py scan
 
 # Repeated event-driven vs polling comparison; alternates execution order
 python3 tools/experiment.py benchmark --repeats 7
+
+# Five experiment families; 21 conditions x 10 repetitions = 210 native runs
+python3 tools/lab.py suite --repeats 10
 ```
 
 Every experiment creates a new directory containing `result.json`, `trace.jsonl`, captured output, and any generated worker files. The suite also creates `experiments.json` and `report.html`. Runs are excluded from version control.
+
+The broader suite adds `analysis.html`, `analysis.json`, `results.csv`, `summary.csv`, and exported figures when available. It alternates condition order between repetition blocks and records the source revision, working-tree state, platform, and workload size. Charts show medians with observed min/max ranges; they are not confidence intervals. See [experiment methodology](docs/EXPERIMENTS.md) and the [demonstration guide](docs/DEMO_GUIDE.md).
 
 The `scan` command searches a declared, small space: six jobs, two slots, one or two victims, and two checkpoints. It reports the smallest **tested victim count** that stops baseline progress. It does not find globally shortest traces or explore arbitrary instruction interleavings.
 
@@ -113,6 +137,8 @@ Both monitors use the same broker and recovery policy. The polling variant check
 
 The semaphore checkpoint handshakes and trace logging add measurement overhead. File operations and process startup are included in total wall time. Supervisor CPU time excludes worker CPU time. File-system caches, WSL, scheduling, and storage affect timings. This is a controlled comparison, not a benchmark of production services.
 
+The dashboard adds an observation workload while it is open. Use the CLI suite with the dashboard idle or closed for a cleaner benchmark. Recovery-delay figures cover recovery-policy runs with injected failures; throughput comparisons use healthy workloads only. A policy that abandons jobs is not credited with higher throughput because it exits earlier.
+
 ## Scope and limitations
 
 - Tests use this project's instrumented workers and two predefined crash checkpoints.
@@ -128,7 +154,11 @@ The semaphore checkpoint handshakes and trace logging add measurement overhead. 
 ```text
 src/crashprobe.c       Native process/thread/semaphore engine
 tools/experiment.py   Demo, bounded search, benchmark, HTML report
+tools/lab.py          Repeated experiment matrix, analysis, CSV, Matplotlib figures
+tools/server.py       Local control-panel server and experiment lifecycle
+web/                  Dashboard HTML, CSS, and JavaScript
 tests/test_engine.py  Integration and output-verification checks
+tests/test_lab.py     HTTP, lifecycle, export, analysis, and validation checks
 docs/PROJECT_PLAN.md  Milestones and experiment questions
 .github/workflows/    Linux continuous integration
 ```
