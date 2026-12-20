@@ -2,7 +2,7 @@
 
 **A crash-injection testbed for concurrent resource management.**
 
-**[Download the captioned video demo](https://github.com/tanjil744/crashprobe/raw/refs/heads/main/docs/submission/CrashProbe_Presentation.mp4)** · 3 min 10 sec · 1080p MP4 · 17.4 MB
+**[Download the captioned video demo](https://github.com/tanjil744/crashprobe/raw/refs/heads/main/CrashProbe_Presentation.mp4)** · 3 min 10 sec · 1080p MP4 · 17.4 MB
 
 **Author:** Md Tanjil Rahman (`tanjil744`)
 **Course:** CSE 323 — Operating Systems Design, North South University
@@ -164,10 +164,6 @@ tests/test_lab.py     HTTP, lifecycle, export, analysis, and validation checks
 docs/PROJECT_PLAN.md  Milestones and experiment questions
 .github/workflows/    Linux continuous integration
 ```
-
-## Submission report
-
-The [submission folder](docs/submission/README.md) contains a technical report in PDF, Word, and Markdown, five STAR challenge descriptions, the architecture diagram, GitHub links, and the recorded evaluation data used in the report.
 
 ## Background reading
 
