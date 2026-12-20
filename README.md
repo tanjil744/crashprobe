@@ -2,6 +2,8 @@
 
 **A crash-injection testbed for concurrent resource management.**
 
+**[Download the captioned video demo](https://github.com/tanjil744/crashprobe/raw/refs/heads/main/docs/submission/CrashProbe_Presentation.mp4)** · 3 min 10 sec · 1080p MP4 · 17.4 MB
+
 **Author:** Md Tanjil Rahman (`tanjil744`)
 **Course:** CSE 323 — Operating Systems Design, North South University
 

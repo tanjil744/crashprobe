@@ -4,6 +4,7 @@
 
 Student ID 2121305042
 
+- [Download the video demo with English captions (MP4, 3 min 10 sec)](https://github.com/tanjil744/crashprobe/raw/refs/heads/main/docs/submission/CrashProbe_Presentation.mp4)
 - [Technical report for submission (PDF)](CrashProbe_Technical_Report.pdf)
 - [Editable report (Word)](CrashProbe_Technical_Report.docx)
 - [Read the report on GitHub (Markdown)](CrashProbe_Technical_Report.md)
@@ -24,4 +25,4 @@ The `evidence/` directory preserves unchanged copies of `analysis.json`, `result
 
 The interface was subsequently revised at `d6fe261c38ac03b35225599d686106379ae8f216`. The report distinguishes that version from the measured source revision. These files are recorded results; they are not regenerated during ordinary test runs. Original traces and generated payloads remain excluded from Git and can be recreated using the documented suite command.
 
-The repository is private. Give the reviewer access before submitting its link.
+The repository and video are public.
